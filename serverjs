@@ -1,0 +1,149 @@
+const http = require("http");
+const fs = require("fs");
+const path = require("path");
+const { spawn } = require("child_process");
+
+const rootDir = path.resolve(__dirname, "..");
+const siteDir = path.join(rootDir, "DoAn_Web1-master");
+const args = process.argv.slice(2);
+const shouldOpenBrowser = args.includes("--open");
+
+const mimeTypes = {
+  ".css": "text/css; charset=utf-8",
+  ".gif": "image/gif",
+  ".html": "text/html; charset=utf-8",
+  ".ico": "image/x-icon",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".js": "application/javascript; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".png": "image/png",
+  ".svg": "image/svg+xml",
+  ".txt": "text/plain; charset=utf-8",
+  ".webp": "image/webp"
+};
+
+function send(res, statusCode, headers, body) {
+  res.writeHead(statusCode, headers);
+  res.end(body);
+}
+
+function getPortFromArgs() {
+  const portArgIndex = args.indexOf("--port");
+  if (portArgIndex === -1) return null;
+
+  const rawPort = Number(args[portArgIndex + 1]);
+  if (!Number.isInteger(rawPort) || rawPort <= 0) {
+    console.error("Invalid value for --port. Example: node scripts/serve.js --port 8080");
+    process.exit(1);
+  }
+
+  return rawPort;
+}
+
+function getFilePath(urlPath) {
+  const cleanPath = decodeURIComponent(urlPath.split("?")[0]);
+  const normalized = path.normalize(cleanPath).replace(/^(\.\.[/\\])+/, "");
+  const relativePath = normalized === path.sep ? "" : normalized.replace(/^[/\\]/, "");
+  let filePath = path.join(siteDir, relativePath);
+
+  if (!filePath.startsWith(siteDir)) {
+    return null;
+  }
+
+  if (!path.extname(filePath)) {
+    filePath = path.join(filePath, "index.html");
+  }
+
+  return filePath;
+}
+
+function tryOpenBrowser(targetUrl) {
+  let command;
+  let args;
+
+  if (process.platform === "win32") {
+    command = "cmd";
+    args = ["/c", "start", "", targetUrl];
+  } else if (process.platform === "darwin") {
+    command = "open";
+    args = [targetUrl];
+  } else {
+    command = "xdg-open";
+    args = [targetUrl];
+  }
+
+  const child = spawn(command, args, {
+    cwd: rootDir,
+    detached: true,
+    stdio: "ignore"
+  });
+
+  child.unref();
+}
+
+function createServer() {
+  return http.createServer((req, res) => {
+    const requestPath = req.url === "/" ? "/index.html" : req.url;
+    const filePath = getFilePath(requestPath);
+
+    if (!filePath) {
+      send(res, 403, { "Content-Type": "text/plain; charset=utf-8" }, "403 Forbidden");
+      return;
+    }
+
+    fs.stat(filePath, (statErr, stats) => {
+      if (statErr || !stats.isFile()) {
+        send(res, 404, { "Content-Type": "text/plain; charset=utf-8" }, "404 Not Found");
+        return;
+      }
+
+      const ext = path.extname(filePath).toLowerCase();
+      const contentType = mimeTypes[ext] || "application/octet-stream";
+      const stream = fs.createReadStream(filePath);
+
+      res.writeHead(200, { "Content-Type": contentType });
+      stream.pipe(res);
+      stream.on("error", () => {
+        if (!res.headersSent) {
+          send(res, 500, { "Content-Type": "text/plain; charset=utf-8" }, "500 Internal Server Error");
+        } else {
+          res.destroy();
+        }
+      });
+    });
+  });
+}
+
+function startServer(port) {
+  const server = createServer();
+
+  server.on("error", (error) => {
+    if (error.code === "EADDRINUSE") {
+      startServer(port + 1);
+      return;
+    }
+
+    console.error("Failed to start server:", error.message);
+    process.exit(1);
+  });
+
+  server.listen(port, () => {
+    const url = `http://localhost:${port}`;
+    console.log(`Serving: ${siteDir}`);
+    console.log(`URL: ${url}`);
+    console.log("Press Ctrl+C to stop.");
+
+    if (shouldOpenBrowser) {
+      tryOpenBrowser(url);
+    }
+  });
+}
+
+if (!fs.existsSync(siteDir)) {
+  console.error(`Site directory not found: ${siteDir}`);
+  process.exit(1);
+}
+
+const defaultPort = getPortFromArgs() || Number(process.env.PORT) || 8000;
+startServer(defaultPort);

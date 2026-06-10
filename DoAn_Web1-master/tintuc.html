@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Tin tức - Thế giới điện thoại</title>
+    <link rel="shortcut icon" href="img/favicon.ico" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+      crossorigin="anonymous"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/topnav.css" />
+    <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/taikhoan.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+    <link rel="stylesheet" href="css/tintuc.css" />
+
+    <script src="data/products.js"></script>
+    <script src="js/dungchung.js"></script>
+
+    <style>
+      /* Loading spinner */
+      .tintuc-loading {
+        text-align: center;
+        padding: 60px 20px;
+        color: #888;
+        font-size: 16px;
+      }
+      .tintuc-loading i {
+        font-size: 32px;
+        display: block;
+        margin-bottom: 10px;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Trống rỗng */
+      .tintuc-empty {
+        text-align: center;
+        padding: 60px 20px;
+        color: #aaa;
+      }
+
+      /* Badge ngày */
+      .tintuc-meta {
+        color: #888;
+        font-size: 13px;
+        margin-top: 6px;
+      }
+      .tintuc-meta span {
+        margin-right: 12px;
+      }
+
+      /* Ảnh fallback */
+      .tintuc-info img {
+        object-fit: cover;
+        width: 224px;
+        height: 148px;
+        background: #eee;
+      }
+    </style>
+  </head>
+
+  <body>
+    <script>
+      addTopNav();
+    </script>
+
+    <section style="min-height: 85vh">
+      <script>
+        addHeader();
+      </script>
+
+      <div class="body-tintuc" id="danhSachTinTuc">
+        <!-- Loading ban đầu -->
+        <div class="tintuc-loading">
+          <i class="fa fa-spinner"></i>
+          Đang tải tin tức...
+        </div>
+      </div>
+    </section>
+
+    <script>
+      addContainTaiKhoan();
+    </script>
+
+    <div class="footer">
+      <script>
+        addFooter();
+      </script>
+    </div>
+
+    <i class="fa fa-arrow-up" id="goto-top-page" onclick="gotoTop()"></i>
+
+    <script>
+      window.onload = function () {
+        khoiTao();
+        var tags = ["Samsung", "iPhone", "Huawei", "Oppo", "Mobi"];
+        for (var t of tags) addTags(t, "index.html?search=" + t);
+
+        taiTinTuc();
+      };
+
+      async function taiTinTuc() {
+        var container = document.getElementById("danhSachTinTuc");
+
+        try {
+          const res = await fetch("/api/tintuc?danhmuc=tintuc");
+          const list = await res.json();
+
+          if (!list || list.length === 0) {
+            container.innerHTML = `
+                        <div class="tintuc-empty">
+                            <i class="fa fa-newspaper-o" style="font-size:48px; display:block; margin-bottom:12px;"></i>
+                            Chưa có tin tức nào.
+                        </div>`;
+            return;
+          }
+
+          var html = "";
+          list.forEach(function (b, index) {
+            var ngay = new Date(b.ngay_tao).toLocaleDateString("vi-VN");
+            var tacGia = b.tac_gia || "Ban biên tập";
+            var moTa = b.mo_ta || "";
+            var anhSrc = b.hinh_anh || "img/tintuc/tintuc1.png";
+
+            // Dòng cuối không có border-bottom
+            var styleExtra =
+              index === list.length - 1 ? 'style="border-bottom: 0;"' : "";
+
+            html += `
+                        <div class="tintuc-info" ${styleExtra}>
+                            <a href="chitietbai.html?id=${b.id}">
+                                <img src="${anhSrc}"
+                                     onerror="this.src='img/tintuc/tintuc1.png'"
+                                     width="224" height="148">
+                                <h2>${b.tieu_de}</h2>
+                            </a>
+                            ${moTa ? `<p style="color:#555; font-size:14px; margin:4px 0;">${moTa}</p>` : ""}
+                            <div class="tintuc-meta">
+                                <span><i class="fa fa-user"></i> ${tacGia}</span>
+                                <span><i class="fa fa-calendar"></i> ${ngay}</span>
+                            </div>
+                        </div>`;
+          });
+
+          container.innerHTML = html;
+        } catch (e) {
+          container.innerHTML = `
+                    <div class="tintuc-empty">
+                        <i class="fa fa-exclamation-triangle" style="font-size:32px; color:#e74c3c; display:block; margin-bottom:10px;"></i>
+                        Không thể tải tin tức. Vui lòng thử lại sau.
+                    </div>`;
+          console.error("Lỗi tải tin tức:", e);
+        }
+      }
+    </script>
+  </body>
+</html>

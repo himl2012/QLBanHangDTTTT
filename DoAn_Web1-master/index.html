@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+
+    <title>Thế giới điện thoại</title>
+    <link rel="shortcut icon" href="img/favicon.ico" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+      crossorigin="anonymous"
+    />
+
+    <link rel="stylesheet" href="js/owlcarousel/owl.carousel.min.css" />
+    <link rel="stylesheet" href="js/owlcarousel/owl.theme.default.min.css" />
+    <script src="js/Jquery/Jquery.min.js"></script>
+    <script src="js/owlcarousel/owl.carousel.min.js"></script>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/topnav.css" />
+    <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/banner.css" />
+    <link rel="stylesheet" href="css/taikhoan.css" />
+    <link rel="stylesheet" href="css/trangchu.css" />
+    <link rel="stylesheet" href="css/home_products.css" />
+    <link rel="stylesheet" href="css/pagination_phantrang.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+    <script src="data/products.js"></script>
+    <script src="js/classes.js"></script>
+    <script src="js/dungchung.js"></script>
+    <script src="js/trangchu.js"></script>
+  </head>
+
+  <body>
+    <script>
+      async function laySanPhamHeidiSQL() {
+        try {
+          // Chỉ gọi API lấy sản phẩm để đổ vào khung
+          const response = await fetch("http://localhost:8002/api/trang-chu");
+          const data = await response.json();
+          const sanPhamTuDB = data.sanPham;
+
+          if (sanPhamTuDB && sanPhamTuDB.length > 0) {
+            console.log(
+              "Đã lấy thành công sản phẩm từ DB:",
+              sanPhamTuDB.length,
+            );
+
+            // Map sản phẩm vào hệ thống gốc của đồ án
+            list_products = sanPhamTuDB.map((sp) => {
+              return {
+                masp: sp.idsp,
+                name: sp.tensp,
+                img: `img/products/${sp.hinhanh}`,
+                price: Number(sp.gia).toLocaleString("vi-VN") + " ₫",
+                star: 5,
+                rateCount: 45,
+                promo: {
+                  name: sp.khuyenmai1 > 0 ? "giamgia" : "moiramat",
+                  value: sp.khuyenmai1 || 0,
+                },
+                detail: {
+                  screen: "OLED, 6.7 inches",
+                  os: "Android/iOS",
+                  camSau: "48 MP",
+                  camTruoc: "12 MP",
+                  cpu: sp.mau || "Mạnh mẽ",
+                  ram: "8 GB",
+                  rom: "256 GB",
+                  microSD: "Không",
+                  battery: "4500 mAh",
+                },
+                company: "Apple",
+              };
+            });
+          }
+
+          // Gọi hàm của đồ án tự vẽ giao diện sản phẩm
+          if (typeof khoiTaoTrangChu === "function") {
+            khoiTaoTrangChu();
+          } else if (typeof khotatca === "function") {
+            khotatca();
+          }
+        } catch (error) {
+          console.error("Lỗi lấy dữ liệu từ Backend:", error);
+          // Nếu Backend lỗi thì vẫn chạy hàm gốc để lấy data từ file products.js cũ phòng hờ
+          if (typeof khoiTaoTrangChu === "function") khoiTaoTrangChu();
+        }
+      }
+
+      // Khởi chạy ngay khi tải trang
+      window.addEventListener("DOMContentLoaded", laySanPhamHeidiSQL);
+    </script>
+
+    <script>
+      addTopNav();
+    </script>
+
+    <section>
+      <script>
+        addHeader();
+      </script>
+
+      <div class="banner">
+        <div class="owl-carousel owl-theme"></div>
+      </div>
+      <img src="img/banners/blackFriday.gif" alt="" style="width: 100%" />
+
+      <br />
+      <div class="companyMenu group flexContain"></div>
+
+      <div class="flexContain">
+        <div class="pricesRangeFilter dropdown">
+          <button class="dropbtn">Giá tiền</button>
+          <div class="dropdown-content"></div>
+        </div>
+
+        <div class="promosFilter dropdown">
+          <button class="dropbtn">Khuyến mãi</button>
+          <div class="dropdown-content"></div>
+        </div>
+
+        <div class="starFilter dropdown">
+          <button class="dropbtn">Số lượng sao</button>
+          <div class="dropdown-content"></div>
+        </div>
+
+        <div class="sortFilter dropdown">
+          <button class="dropbtn">Sắp xếp</button>
+          <div class="dropdown-content"></div>
+        </div>
+      </div>
+      <div class="choosedFilter flexContain">
+        <a id="deleteAllFilter" style="display: none">
+          <h3>Xóa bộ lọc</h3>
+        </a>
+      </div>
+      <hr />
+
+      <div class="contain-products">
+        <div class="filterName">
+          <input
+            type="text"
+            placeholder="Lọc trong trang theo tên..."
+            onkeyup="filterProductsName(this)"
+          />
+        </div>
+        <ul id="products" class="homeproduct group flexContain"></ul>
+        <div class="pagination"></div>
+      </div>
+
+      <div class="contain-khungSanPham"></div>
+    </section>
+    <script>
+      addContainTaiKhoan();
+      addPlc();
+    </script>
+
+    <div class="footer">
+      <script>
+        addFooter();
+      </script>
+    </div>
+
+    <i class="fa fa-arrow-up" id="goto-top-page" onclick="gotoTop()"></i>
+  </body>
+</html>

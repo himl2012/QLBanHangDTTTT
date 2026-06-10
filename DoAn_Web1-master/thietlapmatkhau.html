@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thiết lập mật khẩu - SmartPhone Store</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: #0f172a;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-image:
+          radial-gradient(
+            ellipse at 20% 50%,
+            rgba(99, 102, 241, 0.15) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse at 80% 20%,
+            rgba(16, 185, 129, 0.1) 0%,
+            transparent 50%
+          );
+      }
+
+      .card {
+        background: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 16px;
+        padding: 40px;
+        width: 420px;
+        max-width: 95vw;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+      }
+
+      .logo {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .logo i {
+        font-size: 40px;
+        color: #10b981;
+      }
+
+      .logo h2 {
+        color: #fff;
+        font-size: 22px;
+        margin-top: 10px;
+      }
+
+      .logo p {
+        color: #64748b;
+        font-size: 13px;
+        margin-top: 5px;
+      }
+
+      .field {
+        margin-bottom: 20px;
+      }
+
+      .field label {
+        display: block;
+        color: #94a3b8;
+        font-size: 13px;
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+
+      .input-wrap {
+        position: relative;
+      }
+
+      .input-wrap input {
+        width: 100%;
+        padding: 12px 40px 12px 15px;
+        background: #0f172a;
+        border: 1px solid #334155;
+        border-radius: 8px;
+        color: #fff;
+        font-size: 15px;
+        outline: none;
+        transition: border-color 0.3s;
+      }
+
+      .input-wrap input:focus {
+        border-color: #10b981;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+      }
+
+      .input-wrap .toggle-pass {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #64748b;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      .strength-bar {
+        height: 4px;
+        background: #334155;
+        border-radius: 4px;
+        margin-top: 8px;
+        overflow: hidden;
+      }
+
+      .strength-bar-fill {
+        height: 100%;
+        border-radius: 4px;
+        transition: all 0.3s;
+        width: 0%;
+      }
+
+      .strength-text {
+        font-size: 12px;
+        margin-top: 5px;
+        color: #64748b;
+      }
+
+      .btn {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-top: 10px;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+      }
+
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .alert {
+        padding: 12px 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-size: 14px;
+        display: none;
+      }
+
+      .alert.error {
+        background: rgba(239, 68, 68, 0.15);
+        border: 1px solid #ef4444;
+        color: #fca5a5;
+      }
+
+      .alert.success {
+        background: rgba(16, 185, 129, 0.15);
+        border: 1px solid #10b981;
+        color: #6ee7b7;
+      }
+
+      .back-link {
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      .back-link a {
+        color: #64748b;
+        text-decoration: none;
+        font-size: 13px;
+        transition: color 0.3s;
+      }
+
+      .back-link a:hover {
+        color: #10b981;
+      }
+
+      /* Loading spinner */
+      .spinner {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-top-color: #fff;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        margin-right: 8px;
+        vertical-align: middle;
+        display: none;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Success screen */
+      .success-screen {
+        text-align: center;
+        display: none;
+      }
+
+      .success-screen .icon {
+        font-size: 60px;
+        color: #10b981;
+        margin-bottom: 20px;
+      }
+
+      .success-screen h3 {
+        color: #fff;
+        font-size: 22px;
+        margin-bottom: 10px;
+      }
+
+      .success-screen p {
+        color: #64748b;
+        margin-bottom: 25px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="logo">
+        <i class="fa fa-mobile"></i>
+        <h2>SmartPhone Store</h2>
+        <p>Thiết lập mật khẩu mới cho tài khoản của bạn</p>
+      </div>
+
+      <!-- Alert -->
+      <div class="alert" id="alertBox"></div>
+
+      <!-- Form đặt mật khẩu -->
+      <div id="formScreen">
+        <div class="field">
+          <label>Mật khẩu mới</label>
+          <div class="input-wrap">
+            <input
+              type="password"
+              id="matkhau"
+              placeholder="Nhập mật khẩu mới..."
+              oninput="checkStrength(this.value)"
+            />
+            <i
+              class="fa fa-eye toggle-pass"
+              onclick="togglePass('matkhau', this)"
+            ></i>
+          </div>
+          <div class="strength-bar">
+            <div class="strength-bar-fill" id="strengthFill"></div>
+          </div>
+          <div class="strength-text" id="strengthText"></div>
+        </div>
+
+        <div class="field">
+          <label>Xác nhận mật khẩu</label>
+          <div class="input-wrap">
+            <input
+              type="password"
+              id="xacnhan"
+              placeholder="Nhập lại mật khẩu..."
+            />
+            <i
+              class="fa fa-eye toggle-pass"
+              onclick="togglePass('xacnhan', this)"
+            ></i>
+          </div>
+        </div>
+
+        <button class="btn" onclick="datMatKhau()" id="btnDat">
+          <span class="spinner" id="spinner"></span>
+          <i class="fa fa-lock"></i> Đặt mật khẩu
+        </button>
+      </div>
+
+      <!-- Màn hình thành công -->
+      <div class="success-screen" id="successScreen">
+        <div class="icon"><i class="fa fa-check-circle"></i></div>
+        <h3>Đặt mật khẩu thành công!</h3>
+        <p>Bạn có thể đăng nhập bằng mật khẩu mới.</p>
+        <button class="btn" onclick="window.location.href = 'index.html'">
+          <i class="fa fa-home"></i> Về trang chủ
+        </button>
+      </div>
+
+      <div class="back-link">
+        <a href="index.html"
+          ><i class="fa fa-arrow-left"></i> Quay về trang chủ</a
+        >
+      </div>
+    </div>
+
+    <script>
+      // Lấy token từ URL
+      var token = new URLSearchParams(window.location.search).get("token");
+
+      if (!token) {
+        showAlert("error", "Đường dẫn không hợp lệ hoặc đã hết hạn!");
+        document.getElementById("btnDat").disabled = true;
+      }
+
+      function showAlert(type, msg) {
+        var el = document.getElementById("alertBox");
+        el.className = "alert " + type;
+        el.textContent = msg;
+        el.style.display = "block";
+      }
+
+      function togglePass(id, icon) {
+        var inp = document.getElementById(id);
+        if (inp.type === "password") {
+          inp.type = "text";
+          icon.className = "fa fa-eye-slash toggle-pass";
+        } else {
+          inp.type = "password";
+          icon.className = "fa fa-eye toggle-pass";
+        }
+      }
+
+      function checkStrength(val) {
+        var fill = document.getElementById("strengthFill");
+        var text = document.getElementById("strengthText");
+        var strength = 0;
+
+        if (val.length >= 6) strength++;
+        if (val.length >= 10) strength++;
+        if (/[A-Z]/.test(val)) strength++;
+        if (/[0-9]/.test(val)) strength++;
+        if (/[^A-Za-z0-9]/.test(val)) strength++;
+
+        var colors = ["#ef4444", "#f97316", "#eab308", "#10b981", "#10b981"];
+        var labels = ["Rất yếu", "Yếu", "Trung bình", "Mạnh", "Rất mạnh"];
+        var widths = ["20%", "40%", "60%", "80%", "100%"];
+
+        if (val.length === 0) {
+          fill.style.width = "0%";
+          text.textContent = "";
+          return;
+        }
+
+        var idx = Math.min(strength - 1, 4);
+        if (idx < 0) idx = 0;
+        fill.style.width = widths[idx];
+        fill.style.background = colors[idx];
+        text.textContent = "Độ mạnh: " + labels[idx];
+        text.style.color = colors[idx];
+      }
+
+      async function datMatKhau() {
+        var matkhau = document.getElementById("matkhau").value;
+        var xacnhan = document.getElementById("xacnhan").value;
+
+        if (!matkhau || matkhau.length < 6) {
+          showAlert("error", "Mật khẩu phải có ít nhất 6 ký tự!");
+          return;
+        }
+
+        if (matkhau !== xacnhan) {
+          showAlert("error", "Mật khẩu xác nhận không khớp!");
+          return;
+        }
+
+        // Hiện spinner
+        document.getElementById("spinner").style.display = "inline-block";
+        document.getElementById("btnDat").disabled = true;
+
+        try {
+          var res = await fetch("/api/auth/thiet-lap-mat-khau", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ token: token, mat_khau_moi: matkhau }),
+          });
+
+          var data = await res.json();
+
+          if (!res.ok) {
+            showAlert("error", data.message || "Có lỗi xảy ra!");
+            document.getElementById("btnDat").disabled = false;
+            return;
+          }
+
+          // Thành công
+          document.getElementById("formScreen").style.display = "none";
+          document.getElementById("successScreen").style.display = "block";
+          document.getElementById("alertBox").style.display = "none";
+        } catch (e) {
+          showAlert("error", "Lỗi kết nối server: " + e.message);
+          document.getElementById("btnDat").disabled = false;
+        } finally {
+          document.getElementById("spinner").style.display = "none";
+        }
+      }
+    </script>
+  </body>
+</html>

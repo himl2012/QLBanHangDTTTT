@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thanh Toán - Thế giới điện thoại</title>
+    <link rel="shortcut icon" href="img/favicon.ico" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/topnav.css" />
+    <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/taikhoan.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+    <script src="data/products.js"></script>
+    <script src="js/classes.js"></script>
+    <script src="js/dungchung.js"></script>
+    <script src="js/thanhtoan.js"></script>
+    <style>
+      .thanhtoan-container {
+        max-width: 900px;
+        margin: 30px auto;
+        padding: 0 15px;
+        display: flex;
+        gap: 25px;
+      }
+      .tt-left {
+        flex: 1.2;
+      }
+      .tt-right {
+        flex: 1;
+      }
+
+      .tt-box {
+        background: #fff;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      .tt-box h3 {
+        font-size: 16px;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #f0f0f0;
+      }
+      .tt-box h3 i {
+        color: #e53935;
+        margin-right: 8px;
+      }
+
+      .form-group {
+        margin-bottom: 12px;
+      }
+      .form-group label {
+        display: block;
+        font-size: 13px;
+        color: #555;
+        margin-bottom: 5px;
+        font-weight: 600;
+      }
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+        box-sizing: border-box;
+        transition: border 0.2s;
+      }
+      .form-group input:focus,
+      .form-group textarea:focus {
+        border-color: #e53935;
+        outline: none;
+      }
+
+      /* Phương thức thanh toán */
+      .payment-methods {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .payment-method {
+        flex: 1;
+        min-width: 120px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        padding: 12px;
+        cursor: pointer;
+        text-align: center;
+        transition: all 0.2s;
+      }
+      .payment-method:hover {
+        border-color: #e53935;
+      }
+      .payment-method.selected {
+        border-color: #e53935;
+        background: #fff5f5;
+      }
+      .payment-method i {
+        font-size: 24px;
+        color: #e53935;
+        display: block;
+        margin-bottom: 6px;
+      }
+      .payment-method span {
+        font-size: 13px;
+        font-weight: 600;
+        color: #333;
+      }
+
+      /* Danh sách sản phẩm */
+      .sp-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 0;
+        border-bottom: 1px solid #f0f0f0;
+      }
+      .sp-item img {
+        width: 55px;
+        height: 55px;
+        object-fit: cover;
+        border-radius: 6px;
+      }
+      .sp-item-info {
+        flex: 1;
+      }
+      .sp-item-info p {
+        font-size: 13px;
+        color: #333;
+        font-weight: 600;
+        margin-bottom: 3px;
+      }
+      .sp-item-info small {
+        color: #888;
+        font-size: 12px;
+      }
+      .sp-item-gia {
+        font-size: 14px;
+        font-weight: bold;
+        color: #e53935;
+        white-space: nowrap;
+      }
+
+      /* Tổng tiền */
+      .tong-tien-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        font-size: 14px;
+        color: #555;
+        border-bottom: 1px solid #f0f0f0;
+      }
+      .tong-tien-row.final {
+        font-size: 18px;
+        font-weight: bold;
+        color: #e53935;
+        border-bottom: none;
+        margin-top: 5px;
+      }
+
+      /* Nút đặt hàng */
+      .btn-dat-hang {
+        width: 100%;
+        padding: 15px;
+        background: #e53935;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.2s;
+        margin-top: 10px;
+      }
+      .btn-dat-hang:hover {
+        background: #c62828;
+      }
+      .btn-dat-hang i {
+        margin-right: 8px;
+      }
+
+      /* Mã giảm giá */
+      .voucher-row {
+        display: flex;
+        gap: 8px;
+      }
+      .voucher-row input {
+        flex: 1;
+        padding: 10px 12px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+      }
+      .voucher-row button {
+        padding: 10px 15px;
+        background: #e53935;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      addTopNav();
+    </script>
+    <section
+      style="min-height: 85vh; background: #f5f5f5; padding-bottom: 40px"
+    >
+      <script>
+        addHeader();
+      </script>
+
+      <div class="thanhtoan-container">
+        <!-- CỘT TRÁI: Form thông tin -->
+        <div class="tt-left">
+          <!-- Thông tin giao hàng -->
+          <div class="tt-box">
+            <h3><i class="fa fa-map-marker"></i> Thông tin giao hàng</h3>
+            <div class="form-group">
+              <label>Họ và tên *</label>
+              <input
+                type="text"
+                id="tt_hoten"
+                placeholder="Nhập họ và tên..."
+              />
+            </div>
+            <div class="form-group">
+              <label>Số điện thoại *</label>
+              <input
+                type="text"
+                id="tt_sdt"
+                placeholder="Nhập số điện thoại..."
+              />
+            </div>
+            <div class="form-group">
+              <label>Địa chỉ giao hàng *</label>
+              <input
+                type="text"
+                id="tt_diachi"
+                placeholder="Số nhà, tên đường, phường/xã..."
+              />
+            </div>
+            <div class="form-group">
+              <label>Ghi chú (không bắt buộc)</label>
+              <textarea
+                id="tt_ghichu"
+                rows="3"
+                placeholder="Ví dụ: Giao giờ hành chính, gọi trước khi giao..."
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Phương thức thanh toán -->
+<div class="tt-box">
+  <h3><i class="fa fa-credit-card"></i> Phương thức thanh toán</h3>
+  <div class="payment-methods">
+    <div class="payment-method selected" onclick="chonPhuongThuc(this, 'cod')">
+      <i class="fa fa-money"></i>
+      <span>Tiền mặt (COD)</span>
+    </div>
+    <div class="payment-method" onclick="chonPhuongThuc(this, 'chuyenkhoan')">
+      <i class="fa fa-university"></i>
+      <span>Chuyển khoản</span>
+    </div>
+    <div class="payment-method" onclick="chonPhuongThuc(this, 'qr')">
+      <i class="fa fa-qrcode"></i>
+      <span>Quét mã QR</span>
+    </div>
+  </div>
+
+  <!-- Info chuyển khoản -->
+  <div id="infoChuyenKhoan" style="display:none; margin-top:15px; background:#f9f9f9; padding:12px; border-radius:6px; font-size:13px; color:#555;">
+    <p><strong>Ngân hàng:</strong> MB Bank</p>
+    <p><strong>Số tài khoản:</strong> 7778919102006</p>
+    <p><strong>Chủ tài khoản:</strong> VU DUY NHAT</p>
+    <p style="color:#e53935; margin-top:5px;">
+      <i class="fa fa-info-circle"></i> Vui lòng chuyển khoản trước khi đơn được xác nhận.
+    </p>
+  </div>
+
+  <!-- Info QR -->
+  <div id="infoQR" style="display:none; margin-top:15px; text-align:center;">
+    <p style="font-size:13px; color:#555; margin-bottom:10px;">
+      <i class="fa fa-info-circle" style="color:#e53935;"></i>
+      Mở app ngân hàng quét mã QR để thanh toán
+    </p>
+    <img id="qrImage" src="" alt="QR Code"
+         style="width:220px; height:220px; border:3px solid #e53935; border-radius:10px;">
+    <p style="margin-top:8px; font-size:13px; color:#333;">
+      <strong>VU DUY NHAT</strong> — MB Bank
+    </p>
+    <p id="qrSoTien" style="font-size:15px; font-weight:bold; color:#e53935;"></p>
+  </div>
+</div>
+        <!-- CỘT PHẢI: Đơn hàng -->
+        <div class="tt-right">
+          <!-- Danh sách sản phẩm -->
+          <div class="tt-box">
+            <h3><i class="fa fa-shopping-cart"></i> Đơn hàng của bạn</h3>
+            <div id="tt_danhsachsp"></div>
+          </div>
+
+          <!-- Mã giảm giá -->
+          <div class="tt-box">
+            <h3><i class="fa fa-tag"></i> Mã giảm giá</h3>
+            <div class="voucher-row">
+              <input
+                type="text"
+                id="tt_voucher"
+                placeholder="Nhập mã giảm giá..."
+              />
+              <button onclick="apDungVoucher()">Áp dụng</button>
+            </div>
+            <p id="tt_voucher_msg" style="font-size: 12px; margin-top: 8px"></p>
+          </div>
+
+          <!-- Tổng tiền -->
+          <div class="tt-box">
+            <div class="tong-tien-row">
+              <span>Tạm tính</span>
+              <span id="tt_tamtinh">0 ₫</span>
+            </div>
+            <div class="tong-tien-row">
+              <span>Giảm giá</span>
+              <span id="tt_giamgia" style="color: green">- 0 ₫</span>
+            </div>
+            <div class="tong-tien-row">
+              <span>Phí vận chuyển</span>
+              <span style="color: green">Miễn phí</span>
+            </div>
+            <div class="tong-tien-row final">
+              <span>Tổng cộng</span>
+              <span id="tt_tongcong">0 ₫</span>
+            </div>
+            <button class="btn-dat-hang" onclick="xacNhanDatHang()">
+              <i class="fa fa-check-circle"></i> Xác nhận đặt hàng
+            </button>
+            <a
+              href="giohang.html"
+              style="
+                display: block;
+                text-align: center;
+                margin-top: 10px;
+                color: #888;
+                font-size: 13px;
+              "
+            >
+              <i class="fa fa-arrow-left"></i> Quay lại giỏ hàng
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      addContainTaiKhoan();
+    </script>
+    <div class="footer">
+      <script>
+        addFooter();
+      </script>
+    </div>
+  </body>
+</html>

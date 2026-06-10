@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Liên hệ - Thế giới điện thoại</title>
+    <link rel="shortcut icon" href="img/favicon.ico" />
+
+    <!-- Load font awesome icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+      crossorigin="anonymous"
+    />
+
+    <!-- our files -->
+    <!-- css -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/topnav.css" />
+    <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/taikhoan.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+    <link rel="stylesheet" href="css/lienhe.css" />
+
+    <!-- js -->
+    <script src="data/products.js"></script>
+    <script src="js/dungchung.js"></script>
+    <script src="js/lienhe.js"></script>
+  </head>
+
+  <body>
+    <script>
+      addTopNav();
+    </script>
+
+    <section style="min-height: 85vh">
+      <script>
+        addHeader();
+      </script>
+
+      <div class="body-lienhe">
+        <div class="lienhe-header">Liên hệ</div>
+        <div class="lienhe-info">
+          <div class="info-left" id="thongTinCtyContainer">
+            <p style="color: #888; text-align: center; padding: 20px">
+              <i class="fa fa-spinner fa-spin"></i> Đang tải...
+            </p>
+          </div>
+          <div class="info-right" id="googleMapsContainer"></div>
+        </div>
+        <div class="lienhe-info">
+          <div class="guithongtin">
+            <p style="font-size: 22px; color: gray">
+              Gửi thông tin liên lạc cho chúng tôi:
+            </p>
+            <hr />
+            <div
+              id="thongBaoLienHe"
+              style="
+                display: none;
+                padding: 10px;
+                border-radius: 6px;
+                margin-bottom: 10px;
+              "
+            ></div>
+            <table cellspacing="10px">
+              <tr>
+                <td>Họ và tên</td>
+                <td>
+                  <input
+                    type="text"
+                    id="lh_hoten"
+                    size="40"
+                    placeholder="Họ tên"
+                    required
+                  />
+                </td>
+              </tr>
+              <tr>
+                <td>Điện thoại liên hệ</td>
+                <td>
+                  <input
+                    type="text"
+                    id="lh_sdt"
+                    size="40"
+                    placeholder="Điện thoại"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <td>Địa chỉ Email</td>
+                <td>
+                  <input
+                    type="email"
+                    id="lh_email"
+                    size="40"
+                    placeholder="Email"
+                    required
+                  />
+                </td>
+              </tr>
+              <tr>
+                <td>Tiêu đề</td>
+                <td>
+                  <input
+                    type="text"
+                    id="lh_tieude"
+                    size="40"
+                    placeholder="Tiêu đề"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <td>Nội dung</td>
+                <td>
+                  <textarea
+                    id="lh_noidung"
+                    rows="5"
+                    cols="44"
+                    placeholder="Nội dung liên hệ"
+                    required
+                  ></textarea>
+                </td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>
+                  <button
+                    type="button"
+                    onclick="guiLienHe()"
+                    style="
+                      padding: 10px 20px;
+                      background: #28a745;
+                      color: #fff;
+                      border: none;
+                      border-radius: 6px;
+                      cursor: pointer;
+                      font-size: 15px;
+                    "
+                  >
+                    Gửi thông tin liên hệ
+                  </button>
+                </td>
+              </tr>
+            </table>
+          </div>
+          <div class="thongtinnhom">
+            <p style="font-size: 22px; color: gray">
+              Thông tin thành viên nhóm:
+            </p>
+            <hr />
+            <table>
+              <tr>
+                <th>Họ tên</th>
+                <th>MSSV</th>
+                <th>Giới tính</th>
+                <th>Lớp</th>
+                <th>Tỉ lệ công việc</th>
+              </tr>
+              <script>
+                var thongtin = [
+                  ["Vũ Duy Nhất", "24691046", "Nam", "K69_HTTT", "%"],
+                  ["Phạm Duy Mạnh", "24691086", "Nam", "K69_HTTT", "%"],
+                  ["Đinh Vũ Hải", "24690392", "Nam", "K69_HTTT", "%"],
+                ];
+                for (var i = 0; i < thongtin.length; i++) {
+                  document.write(
+                    `
+                                    <tr>
+                                        <td>` +
+                      thongtin[i][0] +
+                      `</td>
+                                        <td>` +
+                      thongtin[i][1] +
+                      `</td>
+                                        <td>` +
+                      thongtin[i][2] +
+                      `</td>
+                                        <td>` +
+                      thongtin[i][3] +
+                      `</td>
+                                        <td>` +
+                      thongtin[i][4] +
+                      `</td>
+                                    </tr>
+                                `,
+                  );
+                }
+              </script>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      addContainTaiKhoan();
+    </script>
+
+    <div class="footer">
+      <script>
+        addFooter();
+      </script>
+    </div>
+
+    <i class="fa fa-arrow-up" id="goto-top-page" onclick="gotoTop()"></i>
+
+    <script>
+      async function guiLienHe() {
+        var hoten = document.getElementById("lh_hoten").value.trim();
+        var sdt = document.getElementById("lh_sdt").value.trim();
+        var email = document.getElementById("lh_email").value.trim();
+        var tieude = document.getElementById("lh_tieude").value.trim();
+        var noidung = document.getElementById("lh_noidung").value.trim();
+        var tb = document.getElementById("thongBaoLienHe");
+
+        if (!hoten || !email || !noidung) {
+          tb.style.display = "block";
+          tb.style.background = "#ffeaea";
+          tb.style.color = "#c00";
+          tb.innerHTML = "⚠️ Vui lòng điền đầy đủ Họ tên, Email và Nội dung!";
+          return;
+        }
+
+        try {
+          var res = await fetch("/api/lienhe", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              ho_ten: hoten,
+              sdt,
+              email,
+              tieu_de: tieude,
+              noi_dung: noidung,
+            }),
+          });
+          var data = await res.json();
+          tb.style.display = "block";
+          if (res.ok) {
+            tb.style.background = "#eaffea";
+            tb.style.color = "#187c18";
+            tb.innerHTML = "✅ " + data.message;
+            // Reset form
+            [
+              "lh_hoten",
+              "lh_sdt",
+              "lh_email",
+              "lh_tieude",
+              "lh_noidung",
+            ].forEach((id) => {
+              document.getElementById(id).value = "";
+            });
+          } else {
+            tb.style.background = "#ffeaea";
+            tb.style.color = "#c00";
+            tb.innerHTML = "❌ " + (data.message || "Gửi thất bại!");
+          }
+        } catch (e) {
+          tb.style.display = "block";
+          tb.style.background = "#ffeaea";
+          tb.style.color = "#c00";
+          tb.innerHTML = "❌ Lỗi kết nối server!";
+        }
+      }
+      async function taiThongTinCty() {
+        try {
+          const res = await fetch("/api/thongtincty");
+          if (!res.ok) return;
+          const d = await res.json();
+
+          // Hiển thị thông tin công ty
+          document.getElementById("thongTinCtyContainer").innerHTML = `
+      <p>
+        <h2 style="color:gray">${d.ten_cty}</h2><br/>
+        <b>Địa chỉ:</b> ${d.dia_chi || "--"}<br/><br/>
+        <b>Telephone:</b> ${d.telephone || "--"}<br/><br/>
+        <b>Hotline:</b> ${d.hotline || "--"}<br/><br/>
+        <b>Website:</b> <a href="${d.website || "#"}">${d.website || "--"}</a><br/><br/>
+        <b>E-mail:</b> ${d.email || "--"}<br/><br/>
+        <b>Mã số thuế:</b> ${d.ma_so_thue || "--"}<br/><br/>
+        <b>Tài khoản ngân hàng:</b><br/><br/>
+        <b>Số TK:</b> ${d.so_tk || "--"}<br/><br/>
+        <b>Tại Ngân hàng:</b> ${d.ngan_hang || "--"}<br/><br/><br/>
+        <b>${d.mo_ta || ""}</b>
+      </p>`;
+
+          // Hiển thị Google Maps
+          if (d.google_maps) {
+            document.getElementById("googleMapsContainer").innerHTML =
+              `<iframe width="100%" height="450" src="${d.google_maps}"
+          frameborder="0" scrolling="no" marginheight="0" marginwidth="0">
+        </iframe>`;
+          }
+        } catch (e) {
+          console.error("Lỗi tải thông tin công ty:", e);
+        }
+      }
+
+      // Gọi khi trang load
+      window.addEventListener("load", function () {
+        taiThongTinCty();
+      });
+    </script>
+  </body>
+</html>

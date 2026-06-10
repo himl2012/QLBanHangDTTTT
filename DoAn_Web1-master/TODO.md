@@ -1,0 +1,9 @@
+- [ ] Xác định chính xác các hàm trùng/đè trong `DoAn_Web1-master/js/admin.js` liên quan tab "Hãng & Specs"
+- [ ] Viết kế hoạch sửa: chỉ giữ 1 luồng hàm duy nhất cho quản lý Hãng & Specs
+- [ ] Chuẩn hóa format LocalStorage `DanhSachHangSpecs` theo đúng các input trong `admin.html`
+- [ ] Edit `DoAn_Web1-master/js/admin.js` để:
+  - [ ] Fix case "Hãng & Specs" hiển thị bảng đúng
+  - [ ] Bấm Lưu/Sửa/Xóa hoạt động và render lại bảng
+  - [ ] (tuỳ chọn) Đồng bộ select Hãng trong form sản phẩm
+- [ ] Chạy thử thủ công trên trình duyệt: mở tab, bấm sửa/xóa/lưu
+- [ ] (nếu cần) dọn thêm các phần liên quan `tuDongDienThongSo` để auto-fill hoạt động ổn định

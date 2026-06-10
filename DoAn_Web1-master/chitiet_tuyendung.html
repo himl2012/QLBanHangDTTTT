@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chi tiết tuyển dụng - Thế giới điện thoại</title>
+    <link rel="shortcut icon" href="img/favicon.ico" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+      crossorigin="anonymous"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/topnav.css" />
+    <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/taikhoan.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+
+    <script src="data/products.js"></script>
+    <script src="js/dungchung.js"></script>
+
+    <style>
+      .chitiet-td-container {
+        max-width: 860px;
+        margin: 30px auto;
+        padding: 0 20px 60px;
+      }
+
+      .btn-back {
+        display: inline-block;
+        margin-bottom: 20px;
+        color: #288ad6;
+        font-size: 14px;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .btn-back:hover {
+        text-decoration: underline;
+      }
+
+      .td-title {
+        font-size: 28px;
+        font-weight: bold;
+        color: #1a1a1a;
+        margin-bottom: 16px;
+      }
+
+      .td-meta-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 12px;
+        margin-bottom: 24px;
+        background: #f8f9fa;
+        padding: 16px;
+        border-radius: 8px;
+      }
+
+      .td-meta-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .td-meta-item label {
+        font-size: 12px;
+        color: #888;
+        text-transform: uppercase;
+        font-weight: 600;
+      }
+
+      .td-meta-item span {
+        font-size: 15px;
+        font-weight: 600;
+        color: #333;
+      }
+
+      .td-meta-item span.luong {
+        color: #17c671;
+      }
+      .td-meta-item span.hannop {
+        color: #ea5455;
+      }
+      .td-meta-item span.hethan {
+        color: #999;
+      }
+
+      /* Các section nội dung */
+      .td-section {
+        margin-bottom: 24px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .td-section-header {
+        background: #288ad6;
+        color: #fff;
+        padding: 12px 16px;
+        font-weight: bold;
+        font-size: 15px;
+      }
+
+      .td-section-header.green {
+        background: #17c671;
+      }
+      .td-section-header.orange {
+        background: #ff9f43;
+      }
+      .td-section-header.red {
+        background: #ea5455;
+      }
+
+      .td-section-body {
+        padding: 16px;
+        font-size: 15px;
+        color: #444;
+        line-height: 1.9;
+        white-space: pre-wrap;
+        background: #fff;
+      }
+
+      /* Form ứng tuyển */
+      .td-form-container {
+        background: #f0f7ff;
+        border: 2px solid #288ad6;
+        border-radius: 10px;
+        padding: 24px;
+        margin-top: 30px;
+      }
+
+      .td-form-title {
+        font-size: 20px;
+        font-weight: bold;
+        color: #288ad6;
+        margin-bottom: 20px;
+      }
+
+      .td-form-group {
+        margin-bottom: 14px;
+      }
+
+      .td-form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: #333;
+        font-size: 14px;
+      }
+
+      .td-form-group input,
+      .td-form-group textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 14px;
+        box-sizing: border-box;
+        transition: border 0.2s;
+      }
+
+      .td-form-group input:focus,
+      .td-form-group textarea:focus {
+        border-color: #288ad6;
+        outline: none;
+      }
+
+      .td-form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      .td-btn-ungtuyen {
+        width: 100%;
+        padding: 14px;
+        background: #288ad6;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 10px;
+        transition: background 0.2s;
+      }
+
+      .td-btn-ungtuyen:hover {
+        background: #1a6fb3;
+      }
+
+      /* Loading */
+      .td-loading {
+        text-align: center;
+        padding: 80px 20px;
+        color: #888;
+      }
+      .td-loading i {
+        font-size: 36px;
+        display: block;
+        margin-bottom: 12px;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .td-error {
+        text-align: center;
+        padding: 80px 20px;
+        color: #e74c3c;
+      }
+
+      /* Các vị trí khác */
+      .td-other-title {
+        font-size: 20px;
+        font-weight: bold;
+        color: #1a1a1a;
+        margin: 40px 0 16px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #288ad6;
+      }
+
+      .td-other-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 16px;
+      }
+
+      .td-other-card {
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 16px;
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        transition: box-shadow 0.2s;
+      }
+
+      .td-other-card:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .td-other-card h4 {
+        font-size: 15px;
+        color: #288ad6;
+        margin: 0 0 8px;
+      }
+
+      .td-other-card span {
+        font-size: 13px;
+        color: #888;
+      }
+    </style>
+  </head>
+
+  <body>
+    <script>
+      addTopNav();
+    </script>
+
+    <section style="min-height: 85vh">
+      <script>
+        addHeader();
+      </script>
+
+      <div class="chitiet-td-container">
+        <a class="btn-back" onclick="history.back()">
+          <i class="fa fa-arrow-left"></i> Quay lại danh sách tuyển dụng
+        </a>
+
+        <!-- Nội dung chi tiết -->
+        <div id="chitietTuyenDung">
+          <div class="td-loading">
+            <i class="fa fa-spinner"></i>
+            Đang tải thông tin...
+          </div>
+        </div>
+
+        <!-- Vị trí khác -->
+        <div id="vitriKhac"></div>
+      </div>
+    </section>
+
+    <script>
+      addContainTaiKhoan();
+    </script>
+
+    <div class="footer">
+      <script>
+        addFooter();
+      </script>
+    </div>
+
+    <i class="fa fa-arrow-up" id="goto-top-page" onclick="gotoTop()"></i>
+
+    <script>
+      window.onload = function () {
+        khoiTao();
+        var tags = ["Samsung", "iPhone", "Huawei", "Oppo", "Mobi"];
+        for (var t of tags) addTags(t, "index.html?search=" + t);
+
+        var params = new URLSearchParams(window.location.search);
+        var id = params.get("id");
+
+        if (!id) {
+          hienLoi("Không tìm thấy thông tin tuyển dụng!");
+          return;
+        }
+
+        taiChiTiet(id);
+      };
+
+      async function taiChiTiet(id) {
+        try {
+          const res = await fetch("/api/tuyendung/" + id);
+          if (!res.ok) {
+            hienLoi("Tin tuyển dụng không tồn tại hoặc đã đóng.");
+            return;
+          }
+
+          const t = await res.json();
+
+          // Cập nhật tiêu đề tab
+          document.title = t.vi_tri + " - Thế giới điện thoại";
+
+          var hanNop = t.han_nop
+            ? new Date(t.han_nop).toLocaleDateString("vi-VN")
+            : "Không giới hạn";
+          var daHetHan = t.han_nop && new Date(t.han_nop) < new Date();
+
+          var html = "";
+
+          // Tiêu đề
+          html += `<h1 class="td-title">
+                            <i class="fa fa-briefcase"></i> ${t.vi_tri}
+                         </h1>`;
+
+          // Thông tin nhanh
+          html += `<div class="td-meta-grid">
+                    <div class="td-meta-item">
+                        <label><i class="fa fa-building"></i> Phòng ban</label>
+                        <span>${t.phong_ban || "Chưa xác định"}</span>
+                    </div>
+                    <div class="td-meta-item">
+                        <label><i class="fa fa-money"></i> Mức lương</label>
+                        <span class="luong">${t.muc_luong || "Thỏa thuận"}</span>
+                    </div>
+                    <div class="td-meta-item">
+                        <label><i class="fa fa-map-marker"></i> Địa điểm</label>
+                        <span>${t.dia_diem || "Chưa xác định"}</span>
+                    </div>
+                    <div class="td-meta-item">
+                        <label><i class="fa fa-users"></i> Số lượng tuyển</label>
+                        <span>${t.so_luong || 1} người</span>
+                    </div>
+                    <div class="td-meta-item">
+                        <label><i class="fa fa-calendar"></i> Hạn nộp hồ sơ</label>
+                        <span class="${daHetHan ? "hethan" : "hannop"}">
+                            ${daHetHan ? "⛔ Hết hạn (" + hanNop + ")" : hanNop}
+                        </span>
+                    </div>
+                </div>`;
+
+          // Mô tả công việc
+          if (t.mo_ta) {
+            html += `<div class="td-section">
+                        <div class="td-section-header">
+                            <i class="fa fa-file-text-o"></i> Mô tả công việc
+                        </div>
+                        <div class="td-section-body">${t.mo_ta}</div>
+                    </div>`;
+          }
+
+          // Yêu cầu
+          if (t.yeu_cau) {
+            html += `<div class="td-section">
+                        <div class="td-section-header orange">
+                            <i class="fa fa-check-square-o"></i> Yêu cầu ứng viên
+                        </div>
+                        <div class="td-section-body">${t.yeu_cau}</div>
+                    </div>`;
+          }
+
+          // Quyền lợi
+          if (t.quyen_loi) {
+            html += `<div class="td-section">
+                        <div class="td-section-header green">
+                            <i class="fa fa-gift"></i> Quyền lợi & Phúc lợi
+                        </div>
+                        <div class="td-section-body">${t.quyen_loi}</div>
+                    </div>`;
+          }
+
+          // Form ứng tuyển (nếu chưa hết hạn)
+          if (!daHetHan) {
+            html += `
+                    <div class="td-form-container">
+                        <div class="td-form-title">
+                            <i class="fa fa-paper-plane"></i> Ứng Tuyển Ngay
+                        </div>
+                        <div class="td-form-grid">
+                            <div class="td-form-group">
+                                <label>Họ và tên <span style="color:red">*</span></label>
+                                <input type="text" id="ut_hoten" placeholder="Nguyễn Văn A" />
+                            </div>
+                            <div class="td-form-group">
+                                <label>Số điện thoại <span style="color:red">*</span></label>
+                                <input type="text" id="ut_sdt" placeholder="0912345678" />
+                            </div>
+                        </div>
+                        <div class="td-form-group">
+                            <label>Email <span style="color:red">*</span></label>
+                            <input type="email" id="ut_email" placeholder="example@gmail.com" />
+                        </div>
+                        <div class="td-form-group">
+                            <label>Giới thiệu bản thân</label>
+                            <textarea id="ut_gioithieu" rows="4"
+                                placeholder="Kinh nghiệm làm việc, kỹ năng nổi bật..."></textarea>
+                        </div>
+                        <button class="td-btn-ungtuyen" onclick="guiUngTuyen('${t.vi_tri}')">
+                            <i class="fa fa-paper-plane"></i> Gửi đơn ứng tuyển
+                        </button>
+                    </div>`;
+          } else {
+            html += `
+                    <div style="text-align:center; padding:20px; background:#f8f9fa;
+                                border-radius:8px; color:#999; margin-top:20px;">
+                        <i class="fa fa-lock" style="font-size:32px; display:block; margin-bottom:10px;"></i>
+                        Vị trí này đã hết hạn nộp hồ sơ.
+                    </div>`;
+          }
+
+          document.getElementById("chitietTuyenDung").innerHTML = html;
+
+          // Tải vị trí khác
+          taiVitriKhac(id);
+        } catch (e) {
+          hienLoi("Không thể tải thông tin. Vui lòng thử lại sau.");
+          console.error(e);
+        }
+      }
+
+      // Vị trí tuyển dụng khác
+      async function taiVitriKhac(idHienTai) {
+        try {
+          const res = await fetch("/api/tuyendung");
+          const list = await res.json();
+
+          var khac = list
+            .filter(function (t) {
+              return t.id != idHienTai;
+            })
+            .slice(0, 3);
+
+          if (khac.length === 0) return;
+
+          var html = '<h2 class="td-other-title">Vị trí khác đang tuyển</h2>';
+          html += '<div class="td-other-list">';
+
+          khac.forEach(function (t) {
+            html += `
+                        <a class="td-other-card" href="chitiet_tuyendung.html?id=${t.id}">
+                            <h4><i class="fa fa-briefcase"></i> ${t.vi_tri}</h4>
+                            <span>
+                                ${t.muc_luong ? "💰 " + t.muc_luong + " &nbsp;" : ""}
+                                ${t.dia_diem ? "📍 " + t.dia_diem : ""}
+                            </span>
+                        </a>`;
+          });
+
+          html += "</div>";
+          document.getElementById("vitriKhac").innerHTML = html;
+        } catch (e) {
+          console.error("Lỗi tải vị trí khác:", e);
+        }
+      }
+
+      // Gửi đơn ứng tuyển
+      function guiUngTuyen(vitri) {
+        var hoten = document.getElementById("ut_hoten").value.trim();
+        var sdt = document.getElementById("ut_sdt").value.trim();
+        var email = document.getElementById("ut_email").value.trim();
+        var gioithieu = document.getElementById("ut_gioithieu").value.trim();
+
+        if (!hoten) {
+          alert("Vui lòng nhập họ tên!");
+          return;
+        }
+        if (!sdt) {
+          alert("Vui lòng nhập số điện thoại!");
+          return;
+        }
+        if (!email) {
+          alert("Vui lòng nhập email!");
+          return;
+        }
+
+        // Gửi qua mailto (đơn giản, không cần backend)
+        var subject = encodeURIComponent("Ứng tuyển vị trí: " + vitri);
+        var body = encodeURIComponent(
+          "Họ tên: " +
+            hoten +
+            "\n" +
+            "SĐT: " +
+            sdt +
+            "\n" +
+            "Email: " +
+            email +
+            "\n" +
+            "Giới thiệu: " +
+            gioithieu +
+            "\n" +
+            "Vị trí: " +
+            vitri,
+        );
+        window.location.href =
+          "mailto:DoAn@gmail.com?subject=" + subject + "&body=" + body;
+      }
+
+      function hienLoi(msg) {
+        document.getElementById("chitietTuyenDung").innerHTML = `
+                <div class="td-error">
+                    <i class="fa fa-exclamation-triangle"
+                       style="font-size:40px; display:block; margin-bottom:12px;"></i>
+                    ${msg}
+                    <br><br>
+                    <a href="tuyendung.html" style="color:#288ad6;">
+                        ← Quay lại danh sách tuyển dụng
+                    </a>
+                </div>`;
+      }
+    </script>
+  </body>
+</html>

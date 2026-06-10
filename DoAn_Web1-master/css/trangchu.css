@@ -1,0 +1,226 @@
+.companyMenu {
+  margin: 10px 0 30px;
+}
+
+.companyMenu a {
+  border: 2px solid #fff;
+  height: 40px;
+  line-height: 40px;
+  transition-duration: 0.2s;
+}
+
+.companyMenu a:hover {
+  border: 2px solid #aaa;
+  transform: scale(1.1);
+  z-index: 20;
+}
+
+.companyMenu a img {
+  max-height: 30px;
+  vertical-align: middle;
+  margin-top: -3px;
+}
+
+/* Dropdown From w3 */
+.dropbtn {
+  background-color: #444;
+  color: white;
+  padding: 10px 14px;
+  font-size: 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-bottom: 5px;
+  transition-duration: 0.3s;
+}
+.dropbtn:after {
+  /* kí tự mũi tên > */
+  content: " \25B7";
+}
+.dropdown:hover .dropbtn:after {
+  /* kí tự mũi tên xuống */
+  content: " \25BD";
+}
+.dropdown {
+  position: relative;
+  margin: 10px 5px;
+}
+.dropdown-content {
+  z-index: 1;
+  position: absolute;
+  min-width: 170px;
+  border-radius: 5px;
+  background-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.5);
+  /* mặc địng là xoay 90 độ => bị ẩn đi */
+  transform: rotateX(90deg);
+  transition-duration: 0.3s;
+}
+.dropdown-content a {
+  color: #444;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+}
+.dropdown-content a:hover {
+  color: white;
+  background-color: #555;
+}
+.dropdown:hover .dropdown-content {
+  /* khi hover vào thì cần hiện content ra => xoay 0 độ => trờ về như cũ */
+  transform: rotateY(0deg);
+}
+.dropdown:hover .dropbtn {
+  background-color: #3e8e41;
+}
+/* ============== End From W3 ============== */
+
+/* Filter by Name */
+.filterName {
+  margin: 15px auto;
+  text-align: center;
+  /* width: 195px; */
+}
+.filterName input {
+  padding: 0 15px;
+  /* width: calc(100% - 30px); 15px la padding left cua input */
+  height: 30px;
+  border: 2px solid #bbb;
+  border-radius: 10px;
+  font-size: 15px;
+  -webkit-transition-duration: 0.3s;
+  -o-transition-duration: 0.3s;
+  transition-duration: 0.3s;
+}
+.filterName input:focus {
+  border: 2px solid orange;
+}
+
+/* Choosed filter */
+.choosedFilter {
+  margin: 10px auto;
+}
+.choosedFilter i {
+  transition-duration: 0.3s;
+}
+.choosedFilter a:hover > h3 > i {
+  color: red;
+}
+/* .choosedFilter a:hover > h3 { text-decoration: line-through; } */
+.choosedFilter a {
+  font-size: 12px;
+  padding: 6px;
+  color: #fff;
+  background: #288ad6;
+  border-radius: 4px;
+  margin-right: 5px;
+}
+
+/* Các khung sản phẩm */
+.contain-khungSanPham {
+}
+
+.khungSanPham {
+  width: 100%;
+  margin: 50px 0;
+  border-radius: 5px;
+  border: 2px solid #ff4d00;
+  box-sizing: border-box; /* dùng để width ko vượt ra ngoài khi có border */
+}
+
+.khungSanPham h3.tenKhung {
+  line-height: 1.5em;
+  font-size: 1.5em;
+  text-align: center;
+  margin: 0 auto;
+  border-radius: 1em;
+  color: white;
+  transform: translateY(-0.75em);
+}
+
+.khungSanPham li {
+  list-style-type: none;
+}
+
+/* Nút xem tất cả */
+.xemTatCa {
+  display: block;
+  font-weight: bold;
+  text-align: center;
+  /* max-width: 25%; */
+  margin: 0 auto;
+  padding: 0.5em 1em;
+  border-radius: 1em;
+  color: #888;
+  background-color: #eee;
+  transition-duration: 0.2s;
+  transform: translateY(1em);
+}
+.xemTatCa:hover {
+  background-color: #ccc;
+  color: #000;
+}
+/* --- CSS CHO BANNER OWL-CAROUSEL --- */
+
+/* Quy định chiều cao cho toàn bộ item trong owl-carousel */
+.owl-carousel .item {
+  height: 400px; /* 🔽 TÙY CHỈNH: Chiều cao bạn muốn (ví dụ 400px hoặc 350px...) */
+  overflow: hidden; /* Ẩn phần thừa nếu ảnh quá to */
+  background-color: #f0f0f0; /* Màu nền dự phòng cho ảnh nhỏ */
+}
+
+/* Ép hình ảnh hiển thị đẹp bên trong khung */
+.owl-carousel .item a,
+.owl-carousel .item .img-banner {
+  width: 100%; /* Lấp đầy chiều rộng */
+  height: 100%; /* Lấp đầy chiều cao cố định 400px */
+  display: block;
+
+  /* 🔽 DÒNG QUAN TRỌNG NHẤT: Giúp ảnh không bị méo, tự động cắt (crop) phần thừa 
+       để lấp đầy khung, giống như ảnh bìa Facebook/Youtube */
+  object-fit: cover;
+
+  /* object-position: center;  (Tùy chọn) Giữ tâm ảnh ở giữa */
+}
+/* --- CSS CHO LOGO HÃNG SẢN XUẤT (Company Menu) --- */
+
+/* Quy định khung chứa mỗi logo */
+.companyMenu a {
+  display: flex; /* Dùng flexbox để căn giữa ảnh */
+  justify-content: center;
+  align-items: center;
+
+  /* 🔽 TÙY CHỈNH: Kích thước khung hình chữ nhật chứa logo */
+  width: 150px;
+  height: 80px;
+
+  margin: 10px; /* Khoảng cách giữa các logo */
+  border: 1px solid #ddd; /* Tùy chọn: Viền cho đẹp */
+  padding: 10px;
+}
+
+/* Quy định cho hình ảnh logo bên trong */
+.companyMenu a img {
+  /* 🔽 DÒNG QUAN TRỌNG NHẤT: Ép ảnh không được to quá chiều cao/chiều rộng khung */
+  max-height: 100%; /* Chiều cao tối đa 80px */
+  max-width: 100%; /* Chiều rộng tối đa 150px */
+
+  width: auto; /* Chiều rộng tự động theo tỷ lệ */
+  height: auto; /* Chiều cao tự động theo tỷ lệ */
+
+  object-fit: contain; /* (Tùy chọn) Đảm bảo toàn bộ ảnh nằm trọn trong khung */
+
+  /* 🔽 Giúp ảnh có tỷ lệ khác nhau nằm đều, đẹp */
+  margin: 0 auto;
+  display: block;
+}
+/* --- CSS CHO ẢNH SẢN PHẨM TRONG KHUNG --- */
+
+/* Quy định chiều cao cố định cho khung ảnh sản phẩm */
+.khungSanPham .imgSp {
+  width: 100%;
+  height: 200px; /* 🔽 TÙY CHỈNH: Chiều cao bạn muốn (ví dụ 180px, 220px...) */
+
+  /* Ép hình ảnh hiển thị đẹp bên trong khung giống như Banner */
+  object-fit: cover; /* Tự động cắt phần thừa để lấp đầy khung */
+}

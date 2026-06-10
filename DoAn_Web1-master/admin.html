@@ -1,0 +1,2352 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+
+    <title>Admin - The gioi dien thoai</title>
+    <link rel="shortcut icon" href="img/favicon.ico" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+      crossorigin="anonymous"
+    />
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.7.3/Chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="css/admin/style.css" />
+    <link rel="stylesheet" href="css/admin/progress.css" />
+
+    <script src="data/products.js"></script>
+    <script src="js/classes.js"></script>
+    <script src="js/dungchung.js"></script>
+    <script src="js/admin.js"></script>
+
+    <style>
+      .tooltip .tooltiptext {
+        pointer-events: none;
+      }
+      .table-toolbar {
+        display: flex;
+        justify-content: space-between; /* Đẩy tìm kiếm sang trái, nút thêm sang phải */
+        align-items: center;
+        background-color: #1a233a; /* Màu nền tối khớp với theme admin */
+        padding: 12px 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        border: 1px solid #2e3b52;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+      }
+
+      .toolbar-search-group {
+        display: flex;
+        gap: 10px; /* Khoảng cách giữa ô select và ô input */
+        align-items: center;
+        flex: 1;
+      }
+
+      .table-toolbar select {
+        padding: 10px 15px;
+        background-color: #243049;
+        border: 1px solid #405067;
+        color: #ffffff;
+        border-radius: 6px;
+        outline: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .table-toolbar input[type="text"],
+      .table-toolbar input[type="date"] {
+        padding: 10px 15px;
+        background-color: #243049;
+        border: 1px solid #405067;
+        color: #ffffff;
+        border-radius: 6px;
+        outline: none;
+        transition: all 0.3s ease;
+      }
+
+      .table-toolbar input[type="text"] {
+        width: 280px;
+      }
+
+      .table-toolbar select:focus,
+      .table-toolbar input:focus {
+        border-color: #ff9f43; /* Đổi màu viền cam khi click vào */
+        box-shadow: 0 0 5px rgba(255, 159, 67, 0.5);
+      }
+
+      .btn-them-hanh-dong {
+        padding: 10px 20px;
+        background-color: #28c76f; /* Màu xanh lá chuẩn công nghiệp */
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 4px rgba(40, 199, 111, 0.3);
+      }
+
+      .btn-them-hanh-dong:hover {
+        background-color: #20a65b; /* Đậm hơn tí khi rê chuột vào */
+        transform: translateY(-1px); /* Nút nhấc lên nhẹ nhìn rất sống động */
+      }
+
+      .timTheoNgay {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #ffffff;
+      }
+
+      .timTheoNgay button {
+        padding: 10px 15px;
+        background-color: #ff9f43;
+        border: none;
+        color: white;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .timTheoNgay button:hover {
+        background-color: #e0852b;
+      }
+    </style>
+  </head>
+
+  <body class="theme-dark">
+    <div class="admin-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <p class="brand-kicker">Control Center</p>
+          <h2>SmartPhone Store</h2>
+          <span>Admin workspace</span>
+        </div>
+
+        <ul class="nav">
+          <li class="nav-title">MENU</li>
+          <li class="nav-item">
+            <a class="nav-link active"><i class="fa fa-home"></i> Trang Chủ</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link"><i class="fa fa-th-large"></i> Sản Phẩm</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link"><i class="fa fa-file-text-o"></i> Đơn Hàng</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link"
+              ><i class="fa fa-address-book-o"></i> Khách Hàng</a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" onclick="openTab('Banner')"
+              ><i class="fa fa-picture-o"></i> Banner</a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" onclick="openTab('Quản Lý Hãng')"
+              ><i class="fa fa-building"></i> Quản Lý Hãng</a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" onclick="openTab('Model Điện Thoại')"
+              ><i class="fa fa-mobile"></i> Model Điện Thoại</a
+            >
+          </li>
+          <li class="nav-item">
+  <a class="nav-link" onclick="openTab('Tin Tức')">
+    <i class="fa fa-newspaper-o"></i> Tin Tức & Nội Dung
+  </a>
+</li>
+          <li class="nav-item">
+  <a class="nav-link" onclick="openTab('Bảo Hành')">
+    <i class="fa fa-shield"></i> Bảo Hành
+  </a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" onclick="openTab('Tuyển Dụng')">
+    <i class="fa fa-briefcase"></i> Tuyển Dụng
+  </a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" onclick="openTab('Liên Hệ')">
+    <i class="fa fa-envelope"></i> Liên Hệ
+  </a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" onclick="openTab('Gioi Thieu')">
+    <i class="fa fa-info-circle"></i> Giới Thiệu
+  </a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" onclick="openTab('Phụ Kiện')">
+    <i class="fa fa-gift"></i> Phụ Kiện Kèm Theo
+  </a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" onclick="openTab('Khuyến Mãi')">
+    <i class="fa fa-tag"></i> Khuyến Mãi
+  </a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" onclick="openTab('Thông Tin Công Ty')">
+    <i class="fa fa-building"></i> Thông Tin Công Ty
+  </a>
+</li>
+
+          <li class="nav-item">
+            <hr />
+          </li>
+
+          <li class="nav-item">
+            <a
+              href="index.html"
+              class="nav-link"
+              onclick="
+                logOutAdmin();
+                return true;
+              "
+            >
+              <i class="fa fa-arrow-left"></i> Đăng xuất
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <div class="content-area">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Admin panel</p>
+            <h1 id="pageTitle">Tổng quan hệ thống</h1>
+          </div>
+
+          <div class="topbar-actions">
+            <label class="theme-toggle" for="themeToggle">
+              <i class="fa fa-sun-o"></i>
+              <span id="themeLabel">Dark mode</span>
+              <span class="switch switch-lg">
+                <input
+                  type="checkbox"
+                  id="themeToggle"
+                  onchange="toggleAdminTheme()"
+                />
+                <span class="slider round"></span>
+              </span>
+              <i class="fa fa-moon-o"></i>
+            </label>
+          </div>
+        </header>
+
+        <div class="main">
+          <div class="home">
+            <section class="hero-panel">
+              <div>
+                <p class="eyebrow">Dashboard</p>
+                <h2>Quan ly cua hang tren mot man hinh</h2>
+                <p class="hero-copy">
+                  Theo doi don hang, khach hang va san pham trong giao dien gon
+                  hon, de doc hon.
+                </p>
+              </div>
+              <div class="hero-badge">
+                <span>Mode</span>
+                <strong id="heroThemeText">Dark</strong>
+              </div>
+            </section>
+
+            <section class="stats-grid" id="adminStats"></section>
+
+            <div class="canvasContainer"><canvas id="myChart1"></canvas></div>
+            <div class="canvasContainer"><canvas id="myChart2"></canvas></div>
+            <div class="canvasContainer"><canvas id="myChart3"></canvas></div>
+            <div class="canvasContainer"><canvas id="myChart4"></canvas></div>
+          </div>
+
+          <div class="sanpham">
+            <!-- TAB CON -->
+            <div
+              style="
+                display: flex;
+                gap: 5px;
+                margin-bottom: 20px;
+                border-bottom: 2px solid #2e3b52;
+              "
+            >
+              <button
+                class="sub-tab-btn"
+                onclick="moSubTab('subSanPham', this)"
+                style="
+                  padding: 10px 20px;
+                  background: #ff9f43;
+                  color: #fff;
+                  border: none;
+                  border-radius: 6px 6px 0 0;
+                  cursor: pointer;
+                  font-weight: 600;
+                "
+              >
+                <i class="fa fa-th-large"></i> Sản Phẩm
+              </button>
+              <button
+                class="sub-tab-btn"
+                onclick="moSubTab('subBaoHanh', this)"
+                style="
+                  padding: 10px 20px;
+                  background: #2e3b52;
+                  color: #fff;
+                  border: none;
+                  border-radius: 6px 6px 0 0;
+                  cursor: pointer;
+                  font-weight: 600;
+                "
+              >
+                <i class="fa fa-shield"></i> Bảo Hành
+              </button>
+              <button
+                class="sub-tab-btn"
+                onclick="moSubTab('subDoiTra', this)"
+                style="
+                  padding: 10px 20px;
+                  background: #2e3b52;
+                  color: #fff;
+                  border: none;
+                  border-radius: 6px 6px 0 0;
+                  cursor: pointer;
+                  font-weight: 600;
+                "
+              >
+                <i class="fa fa-refresh"></i> Chính Sách 1 Đổi 1
+              </button>
+              <button
+                class="sub-tab-btn"
+                onclick="moSubTab('subNhaCungCap', this)"
+                style="
+                  padding: 10px 20px;
+                  background: #2e3b52;
+                  color: #fff;
+                  border: none;
+                  border-radius: 6px 6px 0 0;
+                  cursor: pointer;
+                  font-weight: 600;
+                "
+              >
+                <i class="fa fa-truck"></i> Nhà Cung Cấp
+              </button>
+            </div>
+
+            <!-- TAB SẢN PHẨM -->
+            <div id="subSanPham">
+              <div class="table-toolbar">
+                <div class="toolbar-search-group">
+                  <!-- Lọc theo hãng -->
+                  <select id="filterHang" onchange="timKiemSanPham_Advanced()">
+                    <option value="">-- Tất cả hãng --</option>
+                  </select>
+
+                  <!-- Lọc theo loại tìm kiếm -->
+                  <select
+                    name="kieuTimSanPham"
+                    onchange="timKiemSanPham_Advanced()"
+                  >
+                    <option value="ten">Tìm theo tên</option>
+                    <option value="ma">Tìm theo mã</option>
+                  </select>
+
+                  <!-- Ô nhập từ khóa -->
+                  <div style="position: relative">
+                    <input
+                      type="text"
+                      id="inputTimSanPham"
+                      placeholder="Nhập từ khóa tìm kiếm..."
+                      onkeyup="timKiemSanPham_Advanced()"
+                      style="padding-right: 40px"
+                    />
+                    <i
+                      class="fa fa-times"
+                      onclick="xoaTimKiem()"
+                      style="
+                        position: absolute;
+                        right: 10px;
+                        top: 50%;
+                        transform: translateY(-50%);
+                        cursor: pointer;
+                        color: #888;
+                        display: none;
+                      "
+                      id="btnXoaTimKiem"
+                    ></i>
+                  </div>
+
+                  <!-- Nút tìm kiếm -->
+                  <button
+                    onclick="timKiemSanPham_Advanced()"
+                    style="
+                      padding: 10px 18px;
+                      background: #3b82f6;
+                      color: #fff;
+                      border: none;
+                      border-radius: 6px;
+                      cursor: pointer;
+                      font-weight: 600;
+                      display: flex;
+                      align-items: center;
+                      gap: 6px;
+                    "
+                  >
+                    <i class="fa fa-search"></i> Tìm
+                  </button>
+
+                  <!-- Nút reset -->
+                  <button
+                    onclick="resetTimKiem()"
+                    style="
+                      padding: 10px 18px;
+                      background: #64748b;
+                      color: #fff;
+                      border: none;
+                      border-radius: 6px;
+                      cursor: pointer;
+                      font-weight: 600;
+                    "
+                  >
+                    <i class="fa fa-refresh"></i> Reset
+                  </button>
+                </div>
+
+                <button
+  class="btn-them-hanh-dong"
+  onclick="
+    document.getElementById('khungThemSanPham').style.transform = 'scale(1)';
+    autoMaSanPham();
+    taiDanhSachHangChoForm();
+  "
+>
+  <i class="fa fa-plus-square"></i> Thêm sản phẩm
+</button>
+              </div>
+
+              <div
+                id="soKetQuaTimKiem"
+                style="padding: 8px 5px; font-size: 13px"
+              ></div>
+
+            <table class="table-header">
+  <tr>
+    <th title="Sap xep" style="width: 5%" onclick="sortProductsTable('stt')">
+      STT <i class="fa fa-sort"></i>
+    </th>
+    <th title="Sap xep" style="width: 10%" onclick="sortProductsTable('masp')">
+      Mã <i class="fa fa-sort"></i>
+    </th>
+    <th title="Sap xep" style="width: 35%" onclick="sortProductsTable('ten')">
+      Tên <i class="fa fa-sort"></i>
+    </th>
+    <th title="Sap xep" style="width: 15%" onclick="sortProductsTable('gia')">
+      Giá <i class="fa fa-sort"></i>
+    </th>
+    <th title="Sap xep" style="width: 10%" onclick="sortProductsTable('khuyenmai')">
+      Khuyến mãi <i class="fa fa-sort"></i>
+    </th>
+    <th style="width: 10%">Tồn kho</th>
+    <th style="width: 15%">Hành động</th>
+  </tr>
+</table>
+              <div class="table-content"></div>
+
+              <div id="khungThemSanPham" class="overlay">
+                <span
+                  class="close"
+                  onclick="this.parentElement.style.transform = 'scale(0)'"
+                  >&times;</span
+                >
+                <table
+                  class="overlayTable table-outline table-content table-header"
+                >
+                  <tr>
+                    <th colspan="2">Them San Pham</th>
+                  </tr>
+                  <tr>
+                    <td>Ma san pham:</td>
+                    <td><input type="text" id="maspThem" /></td>
+                  </tr>
+                  <tr>
+                    <td>Ten san pham:</td>
+                    <td style="position: relative">
+                      <input
+                        type="text"
+                        id="them_tensp"
+                        placeholder="Gõ tên để tìm model..."
+                        oninput="goiYModel(this.value)"
+                        autocomplete="off"
+                        style="width: 100%"
+                      />
+                      <div
+                        id="goiYModelList"
+                        style="
+                          position: absolute;
+                          background: #1e293b;
+                          border: 1px solid #475569;
+                          border-radius: 4px;
+                          z-index: 9999;
+                          width: 100%;
+                          display: none;
+                          max-height: 200px;
+                          overflow-y: auto;
+                        "
+                      ></div>
+                    </td>
+                  </tr>
+                  <tr>
+    <td>Hãng:</td>
+    <td>
+        <select id="chonHangThem" name="chonCompany" 
+            onchange="autoMaSanPham(this.value); taiModelTheoHang(this.value);">
+            <option value="">-- Chọn hãng --</option>
+        </select>
+    </td>
+</tr>
+<tr>
+    <td>Model:</td>
+    <td>
+        <select id="chonModelThem" onchange="dienThongSoTuModel(this);">
+            <option value="">-- Chọn hãng trước --</option>
+        </select>
+    </td>
+</tr>
+                  <tr>
+                    <td>Hinh:</td>
+                    <td>
+                      <img
+                        class="hinhDaiDien"
+                        id="anhDaiDienSanPhamThem"
+                        src=""
+                      /><input
+                        type="file"
+                        accept="image/*"
+                        onchange="
+                          capNhatAnhSanPham(this.files, 'anhDaiDienSanPhamThem')
+                        "
+                      />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Gia tien:</td>
+                    <td><input type="text" /></td>
+                  </tr>
+                  <tr>
+                    <td>Số lượng tồn kho:</td>
+                    <td>
+                      <input
+                        type="number"
+                        id="them_soluongton"
+                        min="0"
+                        placeholder="Ví dụ: 50"
+                      />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>So sao (so nguyen 0->5):</td>
+                    <td><input type="text" /></td>
+                  </tr>
+                  <tr>
+                    <td>Danh gia (so nguyen):</td>
+                    <td><input type="text" /></td>
+                  </tr>
+                  <tr>
+                    <td>Khuyen mai:</td>
+                    <td>
+                      <select>
+                        <option value="">Khong</option>
+                        <option value="tragop">Tra gop</option>
+                        <option value="giamgia">Giam gia</option>
+                        <option value="giareonline">Gia re online</option>
+                        <option value="moiramat">Moi ra mat</option>
+                      </select>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Gia tri khuyen mai:</td>
+                    <td><input type="text" /></td>
+                  </tr>
+                  <tr>
+                    <th colspan="2">Thong so ky thuat</th>
+                  </tr>
+                  <tr>
+                    <td>Kich thuoc man hinh</td>
+                    <td><input type="text" id="them_kichthuoc" /></td>
+                  </tr>
+                  <tr>
+                    <td>Cong nghệ man hinh</td>
+                    <td><input type="text" id="them_congnghe" /></td>
+                  </tr>
+                  <tr>
+                    <td>Camara sau:</td>
+                    <td><input type="text" id="them_camsau" /></td>
+                  </tr>
+                  <tr>
+                    <td>Camara truoc:</td>
+                    <td><input type="text" id="them_camtruoc" /></td>
+                  </tr>
+                  <tr>
+                    <td>Chipset</td>
+                    <td><input type="text" id="them_chipset" /></td>
+                  </tr>
+                  <tr>
+                    <td>Bo nho trong</td>
+                    <td><input type="text" id="them_bonho" /></td>
+                  </tr>
+                  <tr>
+                    <td>Pin</td>
+                    <td><input type="text" id="them_pin" /></td>
+                  </tr>
+                  <tr>
+                    <td>He dieu hanh</td>
+                    <td><input type="text" id="them_hdh" /></td>
+                  </tr>
+                  <tr>
+                    <td>Do phan gia man hinh</td>
+                    <td><input type="text" id="them_dpg" /></td>
+                  </tr>
+                  <tr>
+                    <td>Tinh nang man hinh</td>
+                    <td><input type="text" id="them_tinhnang" /></td>
+                  </tr>
+                  <tr>
+                    <td colspan="2" class="table-footer">
+                      <button onclick="themSanPham()">THEM</button>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+              <div id="khungSuaSanPham" class="overlay"></div>
+            </div>
+
+            <!-- TAB BẢO HÀNH -->
+            <div id="subBaoHanh" style="display: none">
+              <div style="display: flex; gap: 20px; margin-top: 10px">
+                <div
+                  style="
+                    flex: 1;
+                    background: #1e293b;
+                    padding: 20px;
+                    border-radius: 8px;
+                    color: #fff;
+                  "
+                >
+                  <h3
+                    id="formBaoHanhTitle"
+                    style="margin-bottom: 15px; color: #ff9f43"
+                  >
+                    <i class="fa fa-shield"></i> Thêm Chính Sách Bảo Hành
+                  </h3>
+                  <input type="hidden" id="editBaoHanhIndex" value="-1" />
+                  <div style="margin-bottom: 10px">
+                   <label>Chọn hãng:</label>
+                    <select
+                      id="bh_masp"
+                      style="
+                        width: 100%;
+                        padding: 8px;
+                        margin-top: 5px;
+                        border-radius: 4px;
+                        border: 1px solid #475569;
+                        background: #0f172a;
+                        color: #fff;
+                      "
+                    >
+                      <option value="">-- Chọn sản phẩm --</option>
+                    </select>
+                  </div>
+                  <div
+                    style="
+                      display: grid;
+                      grid-template-columns: 1fr 1fr;
+                      gap: 10px;
+                    "
+                  >
+                    <div>
+                      <label>Thời gian bảo hành:</label>
+                      <input
+                        type="number"
+                        id="bh_thoigian"
+                        placeholder="Ví dụ: 12"
+                        style="
+                          width: 100%;
+                          padding: 8px;
+                          margin-top: 5px;
+                          border-radius: 4px;
+                          border: 1px solid #475569;
+                          background: #0f172a;
+                          color: #fff;
+                        "
+                      />
+                    </div>
+                    <div>
+                      <label>Đơn vị:</label>
+                      <select
+                        id="bh_donvi"
+                        style="
+                          width: 100%;
+                          padding: 8px;
+                          margin-top: 5px;
+                          border-radius: 4px;
+                          border: 1px solid #475569;
+                          background: #0f172a;
+                          color: #fff;
+                        "
+                      >
+                        <option value="tháng">Tháng</option>
+                        <option value="năm">Năm</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div style="margin-top: 10px">
+                    <label>Điều kiện bảo hành:</label>
+                    <textarea
+                      id="bh_dieukien"
+                      rows="3"
+                      placeholder="Ví dụ: Không áp dụng khi rơi vỡ, vào nước..."
+                      style="
+                        width: 100%;
+                        padding: 8px;
+                        margin-top: 5px;
+                        border-radius: 4px;
+                        border: 1px solid #475569;
+                        background: #0f172a;
+                        color: #fff;
+                      "
+                    ></textarea>
+                  </div>
+                  <div style="margin-top: 10px; margin-bottom: 15px">
+                    <label>Ghi chú:</label>
+                    <input
+                      type="text"
+                      id="bh_ghichu"
+                      style="
+                        width: 100%;
+                        padding: 8px;
+                        margin-top: 5px;
+                        border-radius: 4px;
+                        border: 1px solid #475569;
+                        background: #0f172a;
+                        color: #fff;
+                      "
+                    />
+                  </div>
+                  <button
+                    onclick="luuBaoHanh()"
+                    style="
+                      background: #10b981;
+                      color: #fff;
+                      border: none;
+                      padding: 10px 15px;
+                      border-radius: 4px;
+                      cursor: pointer;
+                    "
+                  >
+                    <i class="fa fa-plus"></i> Lưu Bảo Hành
+                  </button>
+                  <button
+                    id="btnHuyBaoHanh"
+                    onclick="huyBaoHanh()"
+                    style="
+                      background: #64748b;
+                      color: #fff;
+                      border: none;
+                      padding: 10px 15px;
+                      border-radius: 4px;
+                      cursor: pointer;
+                      display: none;
+                      margin-left: 10px;
+                    "
+                  >
+                    Hủy
+                  </button>
+                </div>
+                <div
+                  id="tableBaoHanh"
+                  style="
+                    flex: 1.5;
+                    background: #1e293b;
+                    padding: 20px;
+                    border-radius: 8px;
+                  "
+                ></div>
+              </div>
+            </div>
+
+            <!-- TAB CHÍNH SÁCH 1 ĐỔI 1 -->
+            <div id="subDoiTra" style="display: none">
+              <div style="display: flex; gap: 20px; margin-top: 10px">
+                <div
+                  style="
+                    flex: 1;
+                    background: #1e293b;
+                    padding: 20px;
+                    border-radius: 8px;
+                    color: #fff;
+                  "
+                >
+                  <h3 style="margin-bottom: 15px; color: #ff9f43">
+                    <i class="fa fa-refresh"></i> Thêm Chính Sách 1 Đổi 1
+                  </h3>
+                  <input type="hidden" id="editDoiTraIndex" value="-1" />
+                  <div style="margin-bottom: 10px">
+                   <label>Chọn hãng:</label>
+                    <select
+                      id="dt_masp"
+                      style="
+                        width: 100%;
+                        padding: 8px;
+                        margin-top: 5px;
+                        border-radius: 4px;
+                        border: 1px solid #475569;
+                        background: #0f172a;
+                        color: #fff;
+                      "
+                    >
+                      <option value="">-- Chọn sản phẩm --</option>
+                    </select>
+                  </div>
+                  <div
+                    style="
+                      display: grid;
+                      grid-template-columns: 1fr 1fr;
+                      gap: 10px;
+                    "
+                  >
+                    <div>
+                      <label>Thời hạn đổi (ngày):</label>
+                      <input
+                        type="number"
+                        id="dt_thoihan"
+                        placeholder="Ví dụ: 30"
+                        style="
+                          width: 100%;
+                          padding: 8px;
+                          margin-top: 5px;
+                          border-radius: 4px;
+                          border: 1px solid #475569;
+                          background: #0f172a;
+                          color: #fff;
+                        "
+                      />
+                    </div>
+                    <div>
+                      <label>Phạm vi áp dụng:</label>
+                      <select
+                        id="dt_phamvi"
+                        style="
+                          width: 100%;
+                          padding: 8px;
+                          margin-top: 5px;
+                          border-radius: 4px;
+                          border: 1px solid #475569;
+                          background: #0f172a;
+                          color: #fff;
+                        "
+                      >
+                        <option value="Lỗi nhà sản xuất">
+                          Lỗi nhà sản xuất
+                        </option>
+                        <option value="Mọi trường hợp">Mọi trường hợp</option>
+                        <option value="Lỗi phần cứng">Lỗi phần cứng</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div style="margin-top: 10px; margin-bottom: 15px">
+                    <label>Điều kiện đổi trả:</label>
+                    <textarea
+                      id="dt_dieukien"
+                      rows="3"
+                      placeholder="Ví dụ: Còn nguyên seal, chưa kích hoạt..."
+                      style="
+                        width: 100%;
+                        padding: 8px;
+                        margin-top: 5px;
+                        border-radius: 4px;
+                        border: 1px solid #475569;
+                        background: #0f172a;
+                        color: #fff;
+                      "
+                    ></textarea>
+                  </div>
+                  <button
+                    onclick="luuDoiTra()"
+                    style="
+                      background: #10b981;
+                      color: #fff;
+                      border: none;
+                      padding: 10px 15px;
+                      border-radius: 4px;
+                      cursor: pointer;
+                    "
+                  >
+                    <i class="fa fa-plus"></i> Lưu Chính Sách
+                  </button>
+                  <button
+                    id="btnHuyDoiTra"
+                    onclick="huyDoiTra()"
+                    style="
+                      background: #64748b;
+                      color: #fff;
+                      border: none;
+                      padding: 10px 15px;
+                      border-radius: 4px;
+                      cursor: pointer;
+                      display: none;
+                      margin-left: 10px;
+                    "
+                  >
+                    Hủy
+                  </button>
+                </div>
+                <div
+                  id="tableDoiTra"
+                  style="
+                    flex: 1.5;
+                    background: #1e293b;
+                    padding: 20px;
+                    border-radius: 8px;
+                  "
+                ></div>
+              </div>
+            </div>
+
+            <!-- TAB NHÀ CUNG CẤP -->
+            <div id="subNhaCungCap" style="display: none">
+              <div style="display: flex; gap: 20px; margin-top: 10px">
+                <div
+                  style="
+                    flex: 1;
+                    background: #1e293b;
+                    padding: 20px;
+                    border-radius: 8px;
+                    color: #fff;
+                  "
+                >
+                  <h3 style="margin-bottom: 15px; color: #ff9f43">
+                    <i class="fa fa-truck"></i> Thêm Nhà Cung Cấp
+                  </h3>
+                  <input type="hidden" id="editNccIndex" value="-1" />
+                  <div style="margin-bottom: 10px">
+                    <label>Tên nhà cung cấp:</label>
+                    <input
+                      type="text"
+                      id="ncc_ten"
+                      placeholder="Ví dụ: Công ty TNHH ABC..."
+                      style="
+                        width: 100%;
+                        padding: 8px;
+                        margin-top: 5px;
+                        border-radius: 4px;
+                        border: 1px solid #475569;
+                        background: #0f172a;
+                        color: #fff;
+                      "
+                    />
+                  </div>
+                  <div
+                    style="
+                      display: grid;
+                      grid-template-columns: 1fr 1fr;
+                      gap: 10px;
+                    "
+                  >
+                    <div>
+                      <label>Số điện thoại:</label>
+                      <input
+                        type="text"
+                        id="ncc_sdt"
+                        style="
+                          width: 100%;
+                          padding: 8px;
+                          margin-top: 5px;
+                          border-radius: 4px;
+                          border: 1px solid #475569;
+                          background: #0f172a;
+                          color: #fff;
+                        "
+                      />
+                    </div>
+                    <div>
+                      <label>Email:</label>
+                      <input
+                        type="text"
+                        id="ncc_email"
+                        style="
+                          width: 100%;
+                          padding: 8px;
+                          margin-top: 5px;
+                          border-radius: 4px;
+                          border: 1px solid #475569;
+                          background: #0f172a;
+                          color: #fff;
+                        "
+                      />
+                    </div>
+                  </div>
+                  <div style="margin-top: 10px">
+                    <label>Địa chỉ:</label>
+                    <input
+                      type="text"
+                      id="ncc_diachi"
+                      style="
+                        width: 100%;
+                        padding: 8px;
+                        margin-top: 5px;
+                        border-radius: 4px;
+                        border: 1px solid #475569;
+                        background: #0f172a;
+                        color: #fff;
+                      "
+                    />
+                  </div>
+                  <div style="margin-top: 10px">
+                    <label>Hãng cung cấp:</label>
+                    <select
+                      id="ncc_hang"
+                      style="
+                        width: 100%;
+                        padding: 8px;
+                        margin-top: 5px;
+                        border-radius: 4px;
+                        border: 1px solid #475569;
+                        background: #0f172a;
+                        color: #fff;
+                      "
+                    >
+                      <option value="">-- Chọn hãng --</option>
+                    </select>
+                  </div>
+                  <div style="margin-top: 10px; margin-bottom: 15px">
+                    <label>Giới hạn sản phẩm tối đa:</label>
+                    <input
+                      type="number"
+                      id="ncc_gioihan"
+                      placeholder="Ví dụ: 100"
+                      style="
+                        width: 100%;
+                        padding: 8px;
+                        margin-top: 5px;
+                        border-radius: 4px;
+                        border: 1px solid #475569;
+                        background: #0f172a;
+                        color: #fff;
+                      "
+                    />
+                  </div>
+                  <button
+                    onclick="luuNhaCungCap()"
+                    style="
+                      background: #10b981;
+                      color: #fff;
+                      border: none;
+                      padding: 10px 15px;
+                      border-radius: 4px;
+                      cursor: pointer;
+                    "
+                  >
+                    <i class="fa fa-plus"></i> Lưu Nhà Cung Cấp
+                  </button>
+                  <button
+                    id="btnHuyNcc"
+                    onclick="huyNcc()"
+                    style="
+                      background: #64748b;
+                      color: #fff;
+                      border: none;
+                      padding: 10px 15px;
+                      border-radius: 4px;
+                      cursor: pointer;
+                      display: none;
+                      margin-left: 10px;
+                    "
+                  >
+                    Hủy
+                  </button>
+                </div>
+                <div
+                  id="tableNhaCungCap"
+                  style="
+                    flex: 1.5;
+                    background: #1e293b;
+                    padding: 20px;
+                    border-radius: 8px;
+                  "
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="donhang">
+            <div class="table-toolbar">
+              <div class="timTheoNgay">
+                Tu ngay: <input type="date" id="fromDate" /> Den ngay:
+                <input type="date" id="toDate" />
+                <button onclick="locDonHangTheoKhoangNgay()">
+                  <i class="fa fa-search"></i> Tim
+                </button>
+              </div>
+
+              <button
+                onclick="xuatExcelDonHang()"
+                style="
+                  padding: 10px 20px;
+                  background: #1d6f42;
+                  color: white;
+                  border: none;
+                  border-radius: 6px;
+                  font-weight: 600;
+                  cursor: pointer;
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                  margin-left: auto;
+                "
+              >
+                <i class="fa fa-file-excel-o"></i> Xuất Excel
+              </button>
+
+              <div
+                class="toolbar-search-group"
+                style="justify-content: flex-end; gap: 10px"
+              >
+                <select name="kieuTimDonHang">
+                  <option value="ma">Tim theo ma don</option>
+                  <option value="khachhang">Tim theo ten khach hang</option>
+                  <option value="trangThai">Tim theo trang thai</option>
+                </select>
+                <input
+                  type="text"
+                  placeholder="Tim kiem don hang..."
+                  onkeyup="timKiemDonHang(this)"
+                />
+              </div>
+            </div>
+
+            <table class="table-header">
+              <tr>
+                <th
+                  title="Sap xep"
+                  style="width: 5%"
+                  onclick="sortDonHangTable('stt')"
+                >
+                  STT <i class="fa fa-sort"></i>
+                </th>
+                <th
+                  title="Sap xep"
+                  style="width: 13%"
+                  onclick="sortDonHangTable('madon')"
+                >
+                  Mã Đơn <i class="fa fa-sort"></i>
+                </th>
+                <th
+                  title="Sap xep"
+                  style="width: 7%"
+                  onclick="sortDonHangTable('khach')"
+                >
+                  Khách <i class="fa fa-sort"></i>
+                </th>
+                <th
+                  title="Sap xep"
+                  style="width: 20%"
+                  onclick="sortDonHangTable('sanpham')"
+                >
+                  Sản Phẩm <i class="fa fa-sort"></i>
+                </th>
+                <th
+                  title="Sap xep"
+                  style="width: 15%"
+                  onclick="sortDonHangTable('tongtien')"
+                >
+                  Tổng Tiền <i class="fa fa-sort"></i>
+                </th>
+                <th
+                  title="Sap xep"
+                  style="width: 10%"
+                  onclick="sortDonHangTable('ngaygio')"
+                >
+                  Ngày giờ <i class="fa fa-sort"></i>
+                </th>
+                <th
+                  title="Sap xep"
+                  style="width: 10%"
+                  onclick="sortDonHangTable('trangthai')"
+                >
+                  Trạng thái <i class="fa fa-sort"></i>
+                </th>
+                <th style="width: 10%">Hành Động</th>
+              </tr>
+            </table>
+
+            <div class="table-content"></div>
+          </div>
+
+          <div class="khachhang">
+            <div class="table-toolbar">
+              <div class="toolbar-search-group">
+                <select name="kieuTimKhachHang">
+                  <option value="ten">Tìm theo họ tên</option>
+                  <option value="email">Tìm theo email</option>
+                  <option value="taikhoan">Tìm theo tài khoản</option>
+                </select>
+                <input
+                  type="text"
+                  placeholder="Tim kiem khach hang..."
+                  onkeyup="timKiemNguoiDung(this)"
+                />
+              </div>
+
+              <button class="btn-them-hanh-dong" onclick="openThemNguoiDung()">
+                <i class="fa fa-plus-square"></i> Thêm người dùng
+              </button>
+            </div>
+
+            <table class="table-header">
+  <tr>
+    <th title="Sap xep" style="width: 5%" onclick="sortKhachHangTable('stt')">
+      STT <i class="fa fa-sort"></i>
+    </th>
+    <th title="Sap xep" style="width: 15%" onclick="sortKhachHangTable('hoten')">
+      Họ tên <i class="fa fa-sort"></i>
+    </th>
+    <th title="Sap xep" style="width: 20%" onclick="sortKhachHangTable('email')">
+      Email <i class="fa fa-sort"></i>
+    </th>
+    <th title="Sap xep" style="width: 15%" onclick="sortKhachHangTable('taikhoan')">
+      Tài khoản <i class="fa fa-sort"></i>
+    </th>
+    <th style="width: 10%">SĐT</th>
+    <th style="width: 10%; text-align:center;">Trạng thái</th>
+    <th style="width: 10%; text-align:center;">Ngày đăng ký</th>
+    <th style="width: 15%; text-align:center;">Hành Động</th>
+  </tr>
+            </table>
+            <div class="table-content"></div>
+          </div>
+
+          <div class="banner main-item" style="display: none">
+            <div class="table-content"></div>
+
+            <div
+              class="add-banner-form"
+              style="
+                margin-top: 30px;
+                padding: 20px;
+                background: rgba(255, 255, 255, 0.05);
+                border-radius: 8px;
+              "
+            >
+              <h3
+                id="formBannerTitle"
+                style="margin-bottom: 15px; color: #ff9f43"
+              >
+                Thêm Banner Mới
+              </h3>
+
+              <input type="hidden" id="editBannerIndex" value="-1" />
+              <div style="margin-bottom: 10px">
+  <label>Tên banner:</label><br />
+  <input type="text" id="inputTenBanner"
+    placeholder="Ví dụ: Siêu sale hè 2026..."
+    style="width:100%; padding:8px; margin-top:5px;
+    background:#252f3f; border:1px solid #405067; color:white;" />
+</div>
+              <div style="margin-bottom: 10px">
+                <label>Chọn hình ảnh:</label><br />
+                <input
+                  type="file"
+                  id="inputAnhBanner"
+                  accept="image/*"
+                  style="margin-top: 5px"
+                />
+                <div id="previewAnhBanner" style="margin-top: 5px"></div>
+              </div>
+
+              <div style="margin-bottom: 10px">
+                <label>Liên kết đến bộ lọc hãng sản xuất:</label><br />
+                <select
+                  id="inputLinkBanner"
+                  style="
+                    width: 100%;
+                    padding: 8px;
+                    margin-top: 5px;
+                    background: #252f3f;
+                    border: 1px solid #405067;
+                    color: white;
+                    border-radius: 4px;
+                  "
+                >
+                  <option value="index.html">
+                    Mặc định (Trang chủ không lọc)
+                  </option>
+                  <option value="index.html?company=Apple">
+                    Hãng Apple (iPhone)
+                  </option>
+                  <option value="index.html?company=Samsung">
+                    Hãng Samsung
+                  </option>
+                  <option value="index.html?company=Oppo">Hãng Oppo</option>
+                  <option value="index.html?company=Nokia">Hãng Nokia</option>
+                  <option value="index.html?company=Huawei">Hãng Huawei</option>
+                  <option value="index.html?company=Xiaomi">Hãng Xiaomi</option>
+                  <option value="index.html?company=Realme">Hãng Realme</option>
+                  <option value="index.html?company=Vivo">Hãng Vivo</option>
+                </select>
+              </div>
+
+              <div style="margin-bottom: 15px">
+                <label>Ngày hết hạn hiển thị:</label><br />
+                <input
+                  type="date"
+                  id="inputNgayHetHan"
+                  style="
+                    width: 100%;
+                    padding: 8px;
+                    margin-top: 5px;
+                    background: #252f3f;
+                    border: 1px solid #405067;
+                    color: white;
+                  "
+                />
+              </div>
+
+              <button
+                id="btnLuuBanner"
+                onclick="themHoacSuaBanner()"
+                style="
+                  padding: 10px 20px;
+                  background: #28c76f;
+                  color: white;
+                  border: none;
+                  border-radius: 4px;
+                  cursor: pointer;
+                "
+              >
+                <i class="fa fa-plus"></i> Lưu Banner
+              </button>
+
+              <button
+                id="btnHuySuaBanner"
+                onclick="huySuaBanner()"
+                style="
+                  padding: 10px 20px;
+                  background: #ea5455;
+                  color: white;
+                  border: none;
+                  border-radius: 4px;
+                  cursor: pointer;
+                  display: none;
+                  margin-left: 10px;
+                "
+              >
+                Hủy
+              </button>
+            </div>
+          </div>
+
+          <!-- QUẢN LÝ HÃNG -->
+          <div class="quanlyhand main-tab" style="display: none">
+            <h2 style="color: #fff; margin-bottom: 20px">Quản Lý Hãng</h2>
+            <div style="display: flex; gap: 20px">
+              <!-- Form thêm/sửa hãng -->
+              <div
+                style="
+                  flex: 1;
+                  background: #1e293b;
+                  padding: 20px;
+                  border-radius: 8px;
+                  color: #fff;
+                "
+              >
+                <h3
+                  id="formHangTitle"
+                  style="color: #ff9f43; margin-bottom: 15px"
+                >
+                  <i class="fa fa-plus"></i> Thêm Hãng Mới
+                </h3>
+                <input type="hidden" id="editHangId" value="-1" />
+
+                <div style="margin-bottom: 10px">
+                  <label>Tên hãng: <span style="color: red">*</span></label>
+                  <input
+                    type="text"
+                    id="hang_ten"
+                    placeholder="Ví dụ: Apple, Samsung..."
+                    style="
+                      width: 100%;
+                      padding: 8px;
+                      margin-top: 5px;
+                      border-radius: 4px;
+                      border: 1px solid #475569;
+                      background: #0f172a;
+                      color: #fff;
+                    "
+                  />
+                </div>
+                <div style="margin-bottom: 10px">
+                  <label>Nước xuất xứ:</label>
+                  <input
+                    type="text"
+                    id="hang_nuoc"
+                    placeholder="Ví dụ: Mỹ, Hàn Quốc..."
+                    style="
+                      width: 100%;
+                      padding: 8px;
+                      margin-top: 5px;
+                      border-radius: 4px;
+                      border: 1px solid #475569;
+                      background: #0f172a;
+                      color: #fff;
+                    "
+                  />
+                </div>
+                <div style="margin-bottom: 10px">
+                  <label>Năm thành lập:</label>
+                  <input
+                    type="number"
+                    id="hang_nam"
+                    placeholder="Ví dụ: 1976"
+                    style="
+                      width: 100%;
+                      padding: 8px;
+                      margin-top: 5px;
+                      border-radius: 4px;
+                      border: 1px solid #475569;
+                      background: #0f172a;
+                      color: #fff;
+                    "
+                  />
+                </div>
+                <div style="margin-bottom: 10px">
+                  <label>Website:</label>
+                  <input
+                    type="text"
+                    id="hang_website"
+                    placeholder="Ví dụ: https://www.apple.com"
+                    style="
+                      width: 100%;
+                      padding: 8px;
+                      margin-top: 5px;
+                      border-radius: 4px;
+                      border: 1px solid #475569;
+                      background: #0f172a;
+                      color: #fff;
+                    "
+                  />
+                </div>
+                <div style="margin-bottom: 15px">
+                  <label>Mô tả:</label>
+                  <textarea
+                    id="hang_mota"
+                    rows="3"
+                    placeholder="Mô tả ngắn về hãng..."
+                    style="
+                      width: 100%;
+                      padding: 8px;
+                      margin-top: 5px;
+                      border-radius: 4px;
+                      border: 1px solid #475569;
+                      background: #0f172a;
+                      color: #fff;
+                    "
+                  ></textarea>
+                </div>
+                <div style="margin-bottom: 15px">
+                  <label>Trạng thái:</label>
+                  <select
+                    id="hang_trangthai"
+                    style="
+                      width: 100%;
+                      padding: 8px;
+                      margin-top: 5px;
+                      border-radius: 4px;
+                      border: 1px solid #475569;
+                      background: #0f172a;
+                      color: #fff;
+                    "
+                  >
+                    <option value="1">Đang kinh doanh</option>
+                    <option value="0">Ngừng kinh doanh</option>
+                  </select>
+                </div>
+
+                <button
+                  onclick="luuHang()"
+                  style="
+                    background: #10b981;
+                    color: #fff;
+                    border: none;
+                    padding: 10px 20px;
+                    border-radius: 4px;
+                    cursor: pointer;
+                    font-weight: 600;
+                  "
+                >
+                  <i class="fa fa-save"></i> Lưu Hãng
+                </button>
+                <button
+                  id="btnHuyHang"
+                  onclick="huyHang()"
+                  style="
+                    background: #64748b;
+                    color: #fff;
+                    border: none;
+                    padding: 10px 20px;
+                    border-radius: 4px;
+                    cursor: pointer;
+                    margin-left: 10px;
+                    display: none;
+                  "
+                >
+                  Hủy
+                </button>
+              </div>
+
+              <!-- Bảng danh sách hãng -->
+              <div
+                id="tableHang"
+                style="
+                  flex: 1.5;
+                  background: #1e293b;
+                  padding: 20px;
+                  border-radius: 8px;
+                "
+              ></div>
+            </div>
+          </div>
+
+         <!-- MODEL ĐIỆN THOẠI -->
+<div class="modeldienthoan main-tab" style="display:none">
+  <h2 style="color:#fff; margin-bottom:20px;">Model Điện Thoại</h2>
+  <div style="display:flex; gap:20px;">
+
+    <!-- Form thêm/sửa model -->
+    <div style="flex:1; background:#1e293b; padding:20px; border-radius:8px; color:#fff; overflow-y:auto; max-height:85vh;">
+      <h3 id="formModelTitle" style="color:#ff9f43; margin-bottom:15px;">
+        <i class="fa fa-plus"></i> Thêm Model Mới
+      </h3>
+      <input type="hidden" id="editModelId" value="-1" />
+
+      <!-- Chọn hãng -->
+      <div style="margin-bottom:10px;">
+        <label>Hãng: <span style="color:red">*</span></label>
+        <select id="model_id_hang" onchange="chonHangModel(this)"
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+          border:1px solid #475569; background:#0f172a; color:#fff;">
+          <option value="">-- Chọn hãng --</option>
+        </select>
+      </div>
+
+      <!-- Tên model -->
+      <div style="margin-bottom:10px;">
+        <label>Tên Model: <span style="color:red">*</span></label>
+        <input type="text" id="model_ten" placeholder="Ví dụ: iPhone 16 Pro Max..."
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+          border:1px solid #475569; background:#0f172a; color:#fff;" />
+      </div>
+
+      <!-- Thông số kỹ thuật -->
+      <div style="background:#0f172a; padding:15px; border-radius:8px; margin-bottom:15px;">
+        <h4 style="color:#74b9ff; margin-bottom:10px;">📱 Thông Số Kỹ Thuật</h4>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div>
+            <label>Kích thước màn hình:</label>
+            <input type="text" id="model_kichthuoc" placeholder="Ví dụ: 6.7 inch"
+              style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+              border:1px solid #475569; background:#1e293b; color:#fff;" />
+          </div>
+          <div>
+            <label>Công nghệ màn hình:</label>
+            <input type="text" id="model_congnghe" placeholder="Ví dụ: OLED"
+              style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+              border:1px solid #475569; background:#1e293b; color:#fff;" />
+          </div>
+          <div>
+            <label>Camera sau:</label>
+            <input type="text" id="model_camsau" placeholder="Ví dụ: 48MP"
+              style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+              border:1px solid #475569; background:#1e293b; color:#fff;" />
+          </div>
+          <div>
+            <label>Camera trước:</label>
+            <input type="text" id="model_camtruoc" placeholder="Ví dụ: 12MP"
+              style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+              border:1px solid #475569; background:#1e293b; color:#fff;" />
+          </div>
+          <div>
+            <label>Chipset:</label>
+            <input type="text" id="model_chipset" placeholder="Ví dụ: A18 Pro"
+              style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+              border:1px solid #475569; background:#1e293b; color:#fff;" />
+          </div>
+          <div>
+            <label>Bộ nhớ trong:</label>
+            <input type="text" id="model_bonho" placeholder="Ví dụ: 256GB"
+              style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+              border:1px solid #475569; background:#1e293b; color:#fff;" />
+          </div>
+          <div>
+            <label>Pin:</label>
+            <input type="text" id="model_pin" placeholder="Ví dụ: 4685 mAh"
+              style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+              border:1px solid #475569; background:#1e293b; color:#fff;" />
+          </div>
+          <div>
+            <label>Hệ điều hành:</label>
+            <input type="text" id="model_hdh" placeholder="Ví dụ: iOS 18"
+              style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+              border:1px solid #475569; background:#1e293b; color:#fff;" />
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <label>Độ phân giải:</label>
+          <input type="text" id="model_dophangia" placeholder="Ví dụ: 2796 x 1290"
+            style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+            border:1px solid #475569; background:#1e293b; color:#fff;" />
+        </div>
+        <div style="margin-top:10px;">
+          <label>Tính năng màn hình:</label>
+          <input type="text" id="model_tinhnang" placeholder="Ví dụ: ProMotion 120Hz"
+            style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+            border:1px solid #475569; background:#1e293b; color:#fff;" />
+        </div>
+      </div>
+
+      <!-- Thông tin nhập kho -->
+      <div style="background:#0f172a; padding:15px; border-radius:8px; margin-bottom:15px;">
+        <h4 style="color:#28c76f; margin-bottom:10px;">📦 Thông Tin Nhập Kho</h4>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div>
+            <label>Giá nhập (₫):</label>
+            <input type="number" id="model_gianhap" placeholder="Ví dụ: 25000000"
+              style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+              border:1px solid #475569; background:#1e293b; color:#fff;" />
+          </div>
+          <div>
+            <label>Giá bán (₫):</label>
+            <input type="number" id="model_giaban" placeholder="Ví dụ: 29990000"
+              style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+              border:1px solid #475569; background:#1e293b; color:#fff;" />
+          </div>
+          <div>
+            <label>Số lượng nhập:</label>
+            <input type="number" id="model_soluong" placeholder="Ví dụ: 50" min="0"
+              style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+              border:1px solid #475569; background:#1e293b; color:#fff;" />
+          </div>
+          <div>
+            <label>Người nhập:</label>
+            <input type="text" id="model_nguoinhap" placeholder="Tên nhân viên"
+              style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+              border:1px solid #475569; background:#1e293b; color:#fff;" />
+          </div>
+          <div>
+            <label>Nhà cung cấp:</label>
+            <select id="model_ncc"
+              style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+              border:1px solid #475569; background:#1e293b; color:#fff;">
+              <option value="">-- Chọn NCC --</option>
+            </select>
+          </div>
+          <div>
+            <label>Ngày nhập:</label>
+            <input type="datetime-local" id="model_ngaynhap"
+              style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+              border:1px solid #475569; background:#1e293b; color:#fff;" />
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <label>Ghi chú:</label>
+          <textarea id="model_ghichu" rows="2"
+            style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+            border:1px solid #475569; background:#1e293b; color:#fff;"></textarea>
+        </div>
+      </div>
+
+      <div style="margin-bottom:15px;">
+        <label>Trạng thái:</label>
+        <select id="model_trangthai"
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+          border:1px solid #475569; background:#0f172a; color:#fff;">
+          <option value="1">Đang kinh doanh</option>
+          <option value="0">Ngừng kinh doanh</option>
+        </select>
+      </div>
+
+      <button onclick="luuModel()"
+        style="background:#10b981; color:#fff; border:none; padding:10px 20px;
+        border-radius:4px; cursor:pointer; font-weight:600;">
+        <i class="fa fa-save"></i> Lưu Model
+      </button>
+      <button id="btnHuyModel" onclick="huyModel()"
+        style="background:#64748b; color:#fff; border:none; padding:10px 20px;
+        border-radius:4px; cursor:pointer; margin-left:10px; display:none;">
+        Hủy
+      </button>
+    </div>
+
+    <!-- Bảng danh sách model -->
+    <div id="tableModel"
+      style="flex:1.5; background:#1e293b; padding:20px; border-radius:8px; overflow-y:auto; max-height:85vh;">
+    </div>
+  </div>
+</div>
+          <!-- QUẢN LÝ TIN TỨC -->
+<div class="tintuc-admin main-tab" style="display:none">
+  <h2 style="color:#fff; margin-bottom:20px;">Quản Lý Tin Tức & Nội Dung</h2>
+  <div style="display:flex; gap:20px;">
+
+    <!-- Form thêm/sửa -->
+    <div style="flex:1; background:#1e293b; padding:20px; border-radius:8px; color:#fff; overflow-y:auto; max-height:85vh;">
+      <h3 id="formTinTucTitle" style="color:#ff9f43; margin-bottom:15px;">
+        <i class="fa fa-plus"></i> Thêm Bài Viết Mới
+      </h3>
+      <input type="hidden" id="editTinTucId" value="-1" />
+
+      <div style="margin-bottom:10px;">
+        <label>Danh mục: <span style="color:red">*</span></label>
+        <select id="tt_danhmuc" style="width:100%; padding:8px; margin-top:5px; border-radius:4px; border:1px solid #475569; background:#0f172a; color:#fff;">
+          <option value="tintuc">Tin Tức</option>
+          <option value="tuyendung">Tuyển Dụng</option>
+          <option value="gioithieu">Giới Thiệu</option>
+          <option value="baohanh">Bảo Hành</option>
+          <option value="lienhe">Liên Hệ</option>
+        </select>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label>Tiêu đề: <span style="color:red">*</span></label>
+        <input type="text" id="tt_tieude" placeholder="Nhập tiêu đề bài viết..."
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px; border:1px solid #475569; background:#0f172a; color:#fff;" />
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label>Mô tả ngắn:</label>
+        <textarea id="tt_mota" rows="2" placeholder="Tóm tắt nội dung..."
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px; border:1px solid #475569; background:#0f172a; color:#fff;"></textarea>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label>Nội dung:</label>
+        <textarea id="tt_noidung" rows="8" placeholder="Nội dung đầy đủ..."
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px; border:1px solid #475569; background:#0f172a; color:#fff;"></textarea>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label>Hình ảnh (URL hoặc upload):</label>
+        <input type="text" id="tt_hinhanh" placeholder="https://... hoặc để trống"
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px; border:1px solid #475569; background:#0f172a; color:#fff;" />
+        <input type="file" accept="image/*" onchange="uploadAnhTinTuc(this)"
+          style="margin-top:6px;" />
+        <img id="tt_preview" src="" style="max-width:100%; margin-top:8px; border-radius:4px; display:none;" />
+      </div>
+
+      <div style="margin-bottom:15px;">
+        <label>Tác giả:</label>
+        <input type="text" id="tt_tacgia" placeholder="Tên tác giả..."
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px; border:1px solid #475569; background:#0f172a; color:#fff;" />
+      </div>
+
+      <div style="margin-bottom:15px;">
+        <label>Trạng thái:</label>
+        <select id="tt_trangthai"
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px; border:1px solid #475569; background:#0f172a; color:#fff;">
+          <option value="1">Hiển thị</option>
+          <option value="0">Ẩn</option>
+        </select>
+      </div>
+
+      <button onclick="luuTinTuc()"
+        style="background:#10b981; color:#fff; border:none; padding:10px 20px; border-radius:4px; cursor:pointer; font-weight:600;">
+        <i class="fa fa-save"></i> Lưu Bài Viết
+      </button>
+      <button id="btnHuyTinTuc" onclick="huyTinTuc()"
+        style="background:#64748b; color:#fff; border:none; padding:10px 20px; border-radius:4px; cursor:pointer; margin-left:10px; display:none;">
+        Hủy
+      </button>
+    </div>
+
+    <!-- Bảng danh sách -->
+    <div style="flex:1.5; background:#1e293b; padding:20px; border-radius:8px; overflow-y:auto; max-height:85vh;">
+      <!-- Bộ lọc danh mục -->
+      <div style="margin-bottom:15px; display:flex; gap:10px; align-items:center;">
+        <label style="color:#fff;">Lọc:</label>
+        <select id="filterDanhMuc" onchange="taiDanhSachTinTuc()"
+          style="padding:8px; border-radius:4px; border:1px solid #475569; background:#0f172a; color:#fff;">
+          <option value="">-- Tất cả --</option>
+          <option value="tintuc">Tin Tức</option>
+          <option value="tuyendung">Tuyển Dụng</option>
+          <option value="gioithieu">Giới Thiệu</option>
+          <option value="baohanh">Bảo Hành</option>
+          <option value="lienhe">Liên Hệ</option>
+        </select>
+      </div>
+      <div id="tableTinTuc"></div>
+    </div>
+
+  </div>
+</div>
+<!-- QUẢN LÝ BẢO HÀNH -->
+<div class="baohanh-admin main-tab" style="display:none">
+  <h2 style="color:#fff; margin-bottom:20px;">Quản Lý Bảo Hành</h2>
+  <div style="display:flex; gap:20px;">
+
+    <!-- Form thêm/sửa -->
+    <div style="flex:1; background:#1e293b; padding:20px; border-radius:8px; color:#fff; overflow-y:auto; max-height:85vh;">
+      <h3 id="formBaoHanhNDTitle" style="color:#ff9f43; margin-bottom:15px;">
+        <i class="fa fa-plus"></i> Thêm Chính Sách Bảo Hành
+      </h3>
+      <input type="hidden" id="editBaoHanhNDId" value="-1" />
+
+      <div style="margin-bottom:10px;">
+        <label>Tiêu đề: <span style="color:red">*</span></label>
+        <input type="text" id="bhnd_tieude" placeholder="Ví dụ: Bảo hành 12 tháng chính hãng..."
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px; border:1px solid #475569; background:#0f172a; color:#fff;" />
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label>Mô tả ngắn:</label>
+        <textarea id="bhnd_mota" rows="2" placeholder="Tóm tắt chính sách..."
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px; border:1px solid #475569; background:#0f172a; color:#fff;"></textarea>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+        <div>
+          <label>Thời hạn bảo hành:</label>
+          <input type="text" id="bhnd_thoihan" placeholder="Ví dụ: 12 tháng"
+            style="width:100%; padding:8px; margin-top:5px; border-radius:4px; border:1px solid #475569; background:#0f172a; color:#fff;" />
+        </div>
+        <div>
+          <label>Áp dụng cho:</label>
+          <input type="text" id="bhnd_apdung" placeholder="Ví dụ: Tất cả sản phẩm"
+            style="width:100%; padding:8px; margin-top:5px; border-radius:4px; border:1px solid #475569; background:#0f172a; color:#fff;" />
+        </div>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label>Điều kiện bảo hành:</label>
+        <textarea id="bhnd_dieukien" rows="3" placeholder="Ví dụ: Không áp dụng khi rơi vỡ, vào nước..."
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px; border:1px solid #475569; background:#0f172a; color:#fff;"></textarea>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label>Nội dung chi tiết:</label>
+        <textarea id="bhnd_noidung" rows="6" placeholder="Nội dung đầy đủ..."
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px; border:1px solid #475569; background:#0f172a; color:#fff;"></textarea>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label>Hình ảnh (URL hoặc upload):</label>
+        <input type="text" id="bhnd_hinhanh" placeholder="https://..."
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px; border:1px solid #475569; background:#0f172a; color:#fff;" />
+        <input type="file" accept="image/*" onchange="uploadAnhBaoHanh(this)" style="margin-top:6px;" />
+        <img id="bhnd_preview" src="" style="max-width:100%; margin-top:8px; border-radius:4px; display:none;" />
+      </div>
+
+      <div style="margin-bottom:15px;">
+        <label>Trạng thái:</label>
+        <select id="bhnd_trangthai"
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px; border:1px solid #475569; background:#0f172a; color:#fff;">
+          <option value="1">Hiển thị</option>
+          <option value="0">Ẩn</option>
+        </select>
+      </div>
+
+      <button onclick="luuBaoHanhND()"
+        style="background:#10b981; color:#fff; border:none; padding:10px 20px; border-radius:4px; cursor:pointer; font-weight:600;">
+        <i class="fa fa-save"></i> Lưu
+      </button>
+      <button id="btnHuyBaoHanhND" onclick="huyBaoHanhND()"
+        style="background:#64748b; color:#fff; border:none; padding:10px 20px; border-radius:4px; cursor:pointer; margin-left:10px; display:none;">
+        Hủy
+      </button>
+    </div>
+
+    <!-- Bảng danh sách -->
+    <div id="tableBaoHanhND"
+      style="flex:1.5; background:#1e293b; padding:20px; border-radius:8px; overflow-y:auto; max-height:85vh;">
+    </div>
+  </div>
+</div>
+<!-- QUẢN LÝ TUYỂN DỤNG -->
+<div class="tuyendung-admin main-tab" style="display:none">
+  <h2 style="color:#fff; margin-bottom:20px;">Quản Lý Tuyển Dụng</h2>
+  <div style="display:flex; gap:20px;">
+
+    <!-- Form thêm/sửa -->
+    <div style="flex:1; background:#1e293b; padding:20px; border-radius:8px; color:#fff; overflow-y:auto; max-height:85vh;">
+      <h3 id="formTuyenDungTitle" style="color:#ff9f43; margin-bottom:15px;">
+        <i class="fa fa-plus"></i> Thêm Tin Tuyển Dụng
+      </h3>
+      <input type="hidden" id="editTuyenDungId" value="-1" />
+
+      <div style="margin-bottom:10px;">
+        <label>Vị trí tuyển dụng: <span style="color:red">*</span></label>
+        <input type="text" id="td_vitri" placeholder="Ví dụ: Nhân viên kinh doanh..."
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px; border:1px solid #475569; background:#0f172a; color:#fff;" />
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+        <div>
+          <label>Phòng ban:</label>
+          <input type="text" id="td_phongban" placeholder="Ví dụ: Kinh doanh"
+            style="width:100%; padding:8px; margin-top:5px; border-radius:4px; border:1px solid #475569; background:#0f172a; color:#fff;" />
+        </div>
+        <div>
+          <label>Mức lương:</label>
+          <input type="text" id="td_mucluong" placeholder="Ví dụ: 8-15 triệu"
+            style="width:100%; padding:8px; margin-top:5px; border-radius:4px; border:1px solid #475569; background:#0f172a; color:#fff;" />
+        </div>
+        <div>
+          <label>Địa điểm:</label>
+          <input type="text" id="td_diadiem" placeholder="Ví dụ: Hà Nội"
+            style="width:100%; padding:8px; margin-top:5px; border-radius:4px; border:1px solid #475569; background:#0f172a; color:#fff;" />
+        </div>
+        <div>
+          <label>Số lượng tuyển:</label>
+          <input type="number" id="td_soluong" placeholder="Ví dụ: 5" min="1" value="1"
+            style="width:100%; padding:8px; margin-top:5px; border-radius:4px; border:1px solid #475569; background:#0f172a; color:#fff;" />
+        </div>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label>Hạn nộp hồ sơ:</label>
+        <input type="date" id="td_hannop"
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px; border:1px solid #475569; background:#0f172a; color:#fff;" />
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label>Mô tả công việc:</label>
+        <textarea id="td_mota" rows="4" placeholder="Mô tả chi tiết công việc..."
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px; border:1px solid #475569; background:#0f172a; color:#fff;"></textarea>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label>Yêu cầu ứng viên:</label>
+        <textarea id="td_yeucau" rows="4" placeholder="Yêu cầu về kinh nghiệm, kỹ năng..."
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px; border:1px solid #475569; background:#0f172a; color:#fff;"></textarea>
+      </div>
+
+      <div style="margin-bottom:15px;">
+        <label>Quyền lợi:</label>
+        <textarea id="td_quyenloi" rows="4" placeholder="Lương thưởng, bảo hiểm, phúc lợi..."
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px; border:1px solid #475569; background:#0f172a; color:#fff;"></textarea>
+      </div>
+
+      <div style="margin-bottom:15px;">
+        <label>Trạng thái:</label>
+        <select id="td_trangthai"
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px; border:1px solid #475569; background:#0f172a; color:#fff;">
+          <option value="1">Đang tuyển</option>
+          <option value="0">Đã đóng</option>
+        </select>
+      </div>
+
+      <button onclick="luuTuyenDung()"
+        style="background:#10b981; color:#fff; border:none; padding:10px 20px; border-radius:4px; cursor:pointer; font-weight:600;">
+        <i class="fa fa-save"></i> Lưu
+      </button>
+      <button id="btnHuyTuyenDung" onclick="huyTuyenDung()"
+        style="background:#64748b; color:#fff; border:none; padding:10px 20px; border-radius:4px; cursor:pointer; margin-left:10px; display:none;">
+        Hủy
+      </button>
+    </div>
+
+    <!-- Bảng danh sách -->
+    <div id="tableTuyenDung"
+      style="flex:1.5; background:#1e293b; padding:20px; border-radius:8px; overflow-y:auto; max-height:85vh;">
+    </div>
+  </div>
+</div>
+<!-- TAB LIÊN HỆ -->
+<!-- QUẢN LÝ LIÊN HỆ -->
+<div class="lienhe-admin main-tab" style="display:none">
+  <h2 style="color:#fff; margin-bottom:20px;">Quản Lý Liên Hệ</h2>
+
+  <!-- Thống kê nhanh -->
+  <div id="thongKeLienHe" style="display:flex; gap:15px; margin-bottom:20px;"></div>
+
+  <!-- Bảng danh sách -->
+  <div style="background:#1e293b; padding:20px; border-radius:8px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+      <div style="display:flex; gap:10px;">
+        <select id="filterLienHe" onchange="taiDanhSachLienHe()"
+          style="padding:8px; border-radius:4px; border:1px solid #475569; background:#0f172a; color:#fff;">
+          <option value="">-- Tất cả --</option>
+          <option value="0">Chưa đọc</option>
+          <option value="1">Đã đọc</option>
+        </select>
+        <input type="text" id="searchLienHe" placeholder="Tìm theo tên, email..."
+          onkeyup="locLienHe(this.value)"
+          style="padding:8px; border-radius:4px; border:1px solid #475569; background:#0f172a; color:#fff; width:220px;" />
+      </div>
+      <button onclick="docTatCa()"
+        style="padding:8px 16px; background:#288ad6; color:#fff; border:none; border-radius:4px; cursor:pointer;">
+        <i class="fa fa-check-square-o"></i> Đánh dấu tất cả đã đọc
+      </button>
+    </div>
+    <div id="tableLienHe"></div>
+  </div>
+
+  <!-- Popup xem chi tiết -->
+  <div id="popupLienHe" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+    background:rgba(0,0,0,0.7); z-index:99999; align-items:center; justify-content:center;">
+    <div style="background:#1e293b; border-radius:12px; padding:30px; width:600px;
+      max-width:95%; position:relative; color:#fff;">
+      <span onclick="document.getElementById('popupLienHe').style.display='none'"
+        style="position:absolute; top:15px; right:20px; font-size:24px; cursor:pointer; color:#64748b;">&times;</span>
+      <div id="popupLienHeContent"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB GIỚI THIỆU -->
+<div class="gioithieu-admin main-item" style="display:none;">
+  <div style="background:#1e293b; padding:20px; border-radius:8px;">
+    <h3 style="color:#ff9f43; margin-bottom:15px;">✏️ Chỉnh Sửa Nội Dung Trang Giới Thiệu</h3>
+    <p style="color:#94a3b8; margin-bottom:10px;">Hỗ trợ HTML. Ví dụ: &lt;b&gt;chữ đậm&lt;/b&gt;, &lt;br&gt; xuống dòng</p>
+    <textarea id="noiDungGioiThieu" rows="18"
+      style="width:100%;padding:12px;background:#0f172a;border:1px solid #475569;color:#fff;border-radius:6px;font-size:14px;line-height:1.6;resize:vertical;">
+    </textarea>
+    <div style="margin-top:15px; display:flex; gap:10px; align-items:center;">
+      <button onclick="luuGioiThieu()"
+        style="background:#28c76f;color:#fff;border:none;padding:10px 20px;border-radius:6px;cursor:pointer;font-weight:600;">
+        <i class="fa fa-save"></i> Lưu Nội Dung
+      </button>
+      <button onclick="xemTruocGioiThieu()"
+        style="background:#3b82f6;color:#fff;border:none;padding:10px 20px;border-radius:6px;cursor:pointer;font-weight:600;">
+        <i class="fa fa-eye"></i> Xem trước
+      </button>
+    </div>
+    <div id="xemTruocDiv" style="display:none; margin-top:20px; background:#fff; padding:20px; border-radius:8px; color:#333;">
+      <h4 style="color:#666; margin-bottom:10px;">--- Xem trước nội dung ---</h4>
+      <div id="xemTruocNoiDung"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PHỤ KIỆN KÈM THEO -->
+<div class="phukien-admin main-tab" style="display:none">
+  <h2 style="color:#fff; margin-bottom:20px;">Phụ Kiện Kèm Theo</h2>
+  <div style="display:flex; gap:20px;">
+
+    <!-- Form thêm/sửa -->
+    <div style="flex:1; background:#1e293b; padding:20px; border-radius:8px; color:#fff;">
+      <h3 id="formPhuKienTitle" style="color:#ff9f43; margin-bottom:15px;">
+        <i class="fa fa-plus"></i> Thêm Phụ Kiện
+      </h3>
+      <input type="hidden" id="editPhuKienId" value="-1" />
+
+      <div style="margin-bottom:10px;">
+        <label>Chọn hãng: <span style="color:red">*</span></label>
+        <select id="pk_hang"
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+          border:1px solid #475569; background:#0f172a; color:#fff;">
+          <option value="">-- Chọn hãng --</option>
+        </select>
+      </div>
+
+      <!-- Danh sách phụ kiện dạng tag -->
+      <div style="margin-bottom:10px;">
+        <label>Danh sách phụ kiện:</label>
+        <div style="display:flex; gap:8px; margin-top:5px;">
+          <input type="text" id="pk_input_them"
+            placeholder="Ví dụ: Sạc 20W..."
+            style="flex:1; padding:8px; border-radius:4px;
+            border:1px solid #475569; background:#0f172a; color:#fff;"
+            onkeydown="if(event.key==='Enter') themPhuKienTag()" />
+          <button onclick="themPhuKienTag()"
+            style="padding:8px 14px; background:#288ad6; color:#fff;
+            border:none; border-radius:4px; cursor:pointer;">
+            <i class="fa fa-plus"></i>
+          </button>
+        </div>
+
+        <!-- Danh sách tag phụ kiện -->
+        <div id="pk_tags" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;"></div>
+        <input type="hidden" id="pk_danh_sach" />
+      </div>
+
+      <!-- Phụ kiện mẫu nhanh -->
+      <div style="margin-bottom:15px;">
+        <label style="font-size:12px; color:#64748b;">Chọn nhanh:</label>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">
+          <button onclick="themNhanhPhuKien('Sạc')"
+            style="padding:4px 10px; background:#334155; color:#fff; border:none; border-radius:4px; cursor:pointer; font-size:12px;">
+            + Sạc
+          </button>
+          <button onclick="themNhanhPhuKien('Tai nghe')"
+            style="padding:4px 10px; background:#334155; color:#fff; border:none; border-radius:4px; cursor:pointer; font-size:12px;">
+            + Tai nghe
+          </button>
+          <button onclick="themNhanhPhuKien('Cáp')"
+            style="padding:4px 10px; background:#334155; color:#fff; border:none; border-radius:4px; cursor:pointer; font-size:12px;">
+            + Cáp
+          </button>
+          <button onclick="themNhanhPhuKien('Sách hướng dẫn')"
+            style="padding:4px 10px; background:#334155; color:#fff; border:none; border-radius:4px; cursor:pointer; font-size:12px;">
+            + Sách hướng dẫn
+          </button>
+          <button onclick="themNhanhPhuKien('Cây lấy sim')"
+            style="padding:4px 10px; background:#334155; color:#fff; border:none; border-radius:4px; cursor:pointer; font-size:12px;">
+            + Cây lấy sim
+          </button>
+          <button onclick="themNhanhPhuKien('Ốp lưng')"
+            style="padding:4px 10px; background:#334155; color:#fff; border:none; border-radius:4px; cursor:pointer; font-size:12px;">
+            + Ốp lưng
+          </button>
+          <button onclick="themNhanhPhuKien('Củ sạc')"
+            style="padding:4px 10px; background:#334155; color:#fff; border:none; border-radius:4px; cursor:pointer; font-size:12px;">
+            + Củ sạc
+          </button>
+        </div>
+      </div>
+
+      <div style="margin-bottom:15px;">
+        <label>Trạng thái:</label>
+        <select id="pk_trangthai"
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+          border:1px solid #475569; background:#0f172a; color:#fff;">
+          <option value="1">Hiển thị</option>
+          <option value="0">Ẩn</option>
+        </select>
+      </div>
+
+      <button onclick="luuPhuKien()"
+        style="background:#10b981; color:#fff; border:none; padding:10px 20px;
+        border-radius:4px; cursor:pointer; font-weight:600;">
+        <i class="fa fa-save"></i> Lưu
+      </button>
+      <button id="btnHuyPhuKien" onclick="huyPhuKien()"
+        style="background:#64748b; color:#fff; border:none; padding:10px 20px;
+        border-radius:4px; cursor:pointer; margin-left:10px; display:none;">
+        Hủy
+      </button>
+    </div>
+
+    <!-- Bảng danh sách -->
+    <div id="tablePhuKien"
+      style="flex:1.5; background:#1e293b; padding:20px; border-radius:8px; overflow-y:auto; max-height:85vh;">
+    </div>
+  </div>
+</div>
+
+<!-- KHUYẾN MÃI -->
+<div class="khuyenmai-admin main-tab" style="display:none">
+  <h2 style="color:#fff; margin-bottom:20px;">Quản Lý Khuyến Mãi</h2>
+  <div style="display:flex; gap:20px;">
+
+    <!-- Form thêm/sửa -->
+    <div style="flex:1; background:#1e293b; padding:20px; border-radius:8px; color:#fff; overflow-y:auto; max-height:85vh;">
+      <h3 id="formKhuyenMaiTitle" style="color:#ff9f43; margin-bottom:15px;">
+        <i class="fa fa-plus"></i> Thêm Khuyến Mãi
+      </h3>
+      <input type="hidden" id="editKhuyenMaiId" value="-1" />
+
+      <div style="margin-bottom:10px;">
+        <label>Chọn hãng: <span style="color:red">*</span></label>
+        <select id="km_hang"
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+          border:1px solid #475569; background:#0f172a; color:#fff;">
+          <option value="">-- Chọn hãng --</option>
+        </select>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label>Loại khuyến mãi: <span style="color:red">*</span></label>
+        <select id="km_loai" onchange="capNhatMoTaMau()"
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+          border:1px solid #475569; background:#0f172a; color:#fff;">
+          <option value="tragop">Trả góp</option>
+          <option value="giamgia">Giảm giá</option>
+          <option value="giareonline">Giá rẻ online</option>
+          <option value="moiramat">Mới ra mắt</option>
+        </select>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label>Giá trị khuyến mãi:</label>
+        <input type="text" id="km_giatri"
+          placeholder="Ví dụ: 0%, 500.000đ, 1.000.000đ..."
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+          border:1px solid #475569; background:#0f172a; color:#fff;" />
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label>Mô tả hiển thị:</label>
+        <textarea id="km_mota" rows="3"
+          placeholder="Nội dung hiển thị trên trang chi tiết sản phẩm..."
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+          border:1px solid #475569; background:#0f172a; color:#fff;"></textarea>
+        <small style="color:#64748b;">Để trống sẽ tự động tạo mô tả theo loại KM</small>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+        <div>
+          <label>Ngày bắt đầu:</label>
+          <input type="date" id="km_ngaybatdau"
+            style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+            border:1px solid #475569; background:#0f172a; color:#fff;" />
+        </div>
+        <div>
+          <label>Ngày kết thúc:</label>
+          <input type="date" id="km_ngayketthuc"
+            style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+            border:1px solid #475569; background:#0f172a; color:#fff;" />
+        </div>
+      </div>
+
+      <div style="margin-bottom:15px;">
+        <label>Trạng thái:</label>
+        <select id="km_trangthai"
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+          border:1px solid #475569; background:#0f172a; color:#fff;">
+          <option value="1">Hiển thị</option>
+          <option value="0">Ẩn</option>
+        </select>
+      </div>
+
+      <button onclick="luuKhuyenMai()"
+        style="background:#10b981; color:#fff; border:none; padding:10px 20px;
+        border-radius:4px; cursor:pointer; font-weight:600;">
+        <i class="fa fa-save"></i> Lưu
+      </button>
+      <button id="btnHuyKhuyenMai" onclick="huyKhuyenMai()"
+        style="background:#64748b; color:#fff; border:none; padding:10px 20px;
+        border-radius:4px; cursor:pointer; margin-left:10px; display:none;">
+        Hủy
+      </button>
+    </div>
+
+    <!-- Bảng danh sách -->
+    <div id="tableKhuyenMai"
+      style="flex:1.5; background:#1e293b; padding:20px; border-radius:8px;
+      overflow-y:auto; max-height:85vh;">
+    </div>
+  </div>
+</div>
+
+<!-- THÔNG TIN CÔNG TY -->
+<div class="thongtincty-admin main-tab" style="display:none">
+  <h2 style="color:#fff; margin-bottom:20px;">Thông Tin Công Ty</h2>
+  <div style="display:flex; gap:20px;">
+
+    <!-- Form sửa -->
+    <div style="flex:1; background:#1e293b; padding:20px; border-radius:8px; color:#fff; overflow-y:auto; max-height:85vh;">
+      <h3 style="color:#ff9f43; margin-bottom:15px;">
+        <i class="fa fa-edit"></i> Cập Nhật Thông Tin
+      </h3>
+
+      <div style="margin-bottom:10px;">
+        <label>Tên công ty:</label>
+        <input type="text" id="cty_ten"
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+          border:1px solid #475569; background:#0f172a; color:#fff;" />
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label>Địa chỉ:</label>
+        <input type="text" id="cty_diachi"
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+          border:1px solid #475569; background:#0f172a; color:#fff;" />
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+        <div>
+          <label>Telephone:</label>
+          <input type="text" id="cty_telephone"
+            style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+            border:1px solid #475569; background:#0f172a; color:#fff;" />
+        </div>
+        <div>
+          <label>Hotline:</label>
+          <input type="text" id="cty_hotline"
+            style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+            border:1px solid #475569; background:#0f172a; color:#fff;" />
+        </div>
+        <div>
+          <label>Email:</label>
+          <input type="text" id="cty_email"
+            style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+            border:1px solid #475569; background:#0f172a; color:#fff;" />
+        </div>
+        <div>
+          <label>Website:</label>
+          <input type="text" id="cty_website"
+            style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+            border:1px solid #475569; background:#0f172a; color:#fff;" />
+        </div>
+        <div>
+          <label>Mã số thuế:</label>
+          <input type="text" id="cty_masothue"
+            style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+            border:1px solid #475569; background:#0f172a; color:#fff;" />
+        </div>
+        <div>
+          <label>Số tài khoản:</label>
+          <input type="text" id="cty_sotk"
+            style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+            border:1px solid #475569; background:#0f172a; color:#fff;" />
+        </div>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label>Ngân hàng:</label>
+        <input type="text" id="cty_nganhang"
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+          border:1px solid #475569; background:#0f172a; color:#fff;" />
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label>Mô tả / Lời chào:</label>
+        <textarea id="cty_mota" rows="3"
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+          border:1px solid #475569; background:#0f172a; color:#fff;"></textarea>
+      </div>
+
+      <div style="margin-bottom:15px;">
+        <label>Google Maps embed URL:</label>
+        <textarea id="cty_googlemaps" rows="3"
+          placeholder="Dán link iframe từ Google Maps vào đây..."
+          style="width:100%; padding:8px; margin-top:5px; border-radius:4px;
+          border:1px solid #475569; background:#0f172a; color:#fff;"></textarea>
+        <small style="color:#64748b;">
+          Vào Google Maps → Chia sẻ → Nhúng bản đồ → Copy link src="..."
+        </small>
+      </div>
+
+      <button onclick="luuThongTinCty()"
+        style="background:#10b981; color:#fff; border:none; padding:10px 20px;
+        border-radius:4px; cursor:pointer; font-weight:600;">
+        <i class="fa fa-save"></i> Lưu Thông Tin
+      </button>
+    </div>
+
+    <!-- Xem trước -->
+    <div style="flex:1; background:#1e293b; padding:20px; border-radius:8px; color:#fff; overflow-y:auto; max-height:85vh;">
+      <h3 style="color:#ff9f43; margin-bottom:15px;">
+        <i class="fa fa-eye"></i> Xem Trước
+      </h3>
+      <div id="previewThongTinCty" style="color:#cbd5e1; line-height:2;"></div>
+    </div>
+  </div>
+</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer></footer>
+  </body>
+</html>

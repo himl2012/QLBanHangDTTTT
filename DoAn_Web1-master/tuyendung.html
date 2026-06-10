@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tuyển dụng - Thế giới điện thoại</title>
+    <link rel="shortcut icon" href="img/favicon.ico" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+      crossorigin="anonymous"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/topnav.css" />
+    <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/taikhoan.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+    <link rel="stylesheet" href="css/tuyendung.css" />
+
+    <script src="data/products.js"></script>
+    <script src="js/dungchung.js"></script>
+
+    <style>
+      .body-tuyendung {
+        max-width: 900px;
+        margin: 30px auto;
+        padding: 0 20px 60px;
+      }
+
+      .tuyendung-header {
+        font-size: 28px;
+        font-weight: bold;
+        color: #1a1a1a;
+        margin-bottom: 24px;
+        padding-bottom: 12px;
+        border-bottom: 3px solid #288ad6;
+      }
+
+      /* Card từng vị trí */
+      .td-card {
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 10px;
+        padding: 24px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+        transition: box-shadow 0.2s;
+      }
+
+      .td-card:hover {
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.13);
+      }
+
+      .td-card-title {
+        font-size: 20px;
+        font-weight: bold;
+        color: #288ad6;
+        margin-bottom: 12px;
+      }
+
+      .td-card-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .td-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .td-badge.luong {
+        background: #e8fdf2;
+        color: #17c671;
+      }
+      .td-badge.diadiem {
+        background: #e8f4fd;
+        color: #288ad6;
+      }
+      .td-badge.soluong {
+        background: #fff8e1;
+        color: #ff9f43;
+      }
+      .td-badge.hannop {
+        background: #fdecea;
+        color: #ea5455;
+      }
+      .td-badge.hethan {
+        background: #f0f0f0;
+        color: #999;
+      }
+
+      .td-section {
+        margin-bottom: 14px;
+      }
+
+      .td-section-title {
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 6px;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .td-section-content {
+        font-size: 14px;
+        color: #555;
+        line-height: 1.8;
+        white-space: pre-wrap;
+        background: #f8f9fa;
+        padding: 10px 14px;
+        border-radius: 6px;
+      }
+
+      .td-btn-chitiet {
+        display: inline-block;
+        margin-top: 16px;
+        padding: 10px 24px;
+        background: #288ad6;
+        color: #fff;
+        border-radius: 6px;
+        font-weight: 600;
+        text-decoration: none;
+        font-size: 14px;
+        transition: background 0.2s;
+      }
+
+      .td-btn-chitiet:hover {
+        background: #1a6fb3;
+      }
+
+      .td-loading {
+        text-align: center;
+        padding: 60px 20px;
+        color: #888;
+      }
+
+      .td-loading i {
+        font-size: 36px;
+        display: block;
+        margin-bottom: 12px;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .td-empty {
+        text-align: center;
+        padding: 60px 20px;
+        color: #aaa;
+      }
+    </style>
+  </head>
+
+  <body>
+    <script>
+      addTopNav();
+    </script>
+
+    <section style="min-height: 85vh">
+      <script>
+        addHeader();
+      </script>
+
+      <div class="body-tuyendung">
+        <div class="tuyendung-header">
+          <i class="fa fa-briefcase"></i> Tuyển Dụng
+        </div>
+
+        <div id="danhSachTuyenDung">
+          <div class="td-loading">
+            <i class="fa fa-spinner"></i>
+            Đang tải tin tuyển dụng...
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      addContainTaiKhoan();
+    </script>
+
+    <div class="footer">
+      <script>
+        addFooter();
+      </script>
+    </div>
+
+    <i class="fa fa-arrow-up" id="goto-top-page" onclick="gotoTop()"></i>
+
+    <script>
+      window.onload = function () {
+        khoiTao();
+        var tags = ["Samsung", "iPhone", "Huawei", "Oppo", "Mobi"];
+        for (var t of tags) addTags(t, "index.html?search=" + t);
+        taiDanhSachTuyenDung();
+      };
+
+      async function taiDanhSachTuyenDung() {
+        var container = document.getElementById("danhSachTuyenDung");
+        try {
+          const res = await fetch("/api/tuyendung");
+          const list = await res.json();
+
+          if (!list || list.length === 0) {
+            container.innerHTML = `
+                        <div class="td-empty">
+                            <i class="fa fa-briefcase" 
+                               style="font-size:48px; display:block; margin-bottom:12px;"></i>
+                            Hiện chưa có vị trí tuyển dụng nào.
+                        </div>`;
+            return;
+          }
+
+          var html = "";
+          list.forEach(function (t) {
+            var hanNop = t.han_nop
+              ? new Date(t.han_nop).toLocaleDateString("vi-VN")
+              : null;
+            var daHetHan = t.han_nop && new Date(t.han_nop) < new Date();
+            var badgeClass = daHetHan ? "td-badge hethan" : "td-badge hannop";
+            var badgeText = daHetHan ? "⛔ Hết hạn" : "📅 Hạn: " + hanNop;
+
+            html += `<div class="td-card">`;
+
+            // Tiêu đề
+            html += `<div class="td-card-title">
+                                <i class="fa fa-briefcase"></i> ${t.vi_tri}
+                             </div>`;
+
+            // Badge thông tin nhanh
+            html += `<div class="td-card-meta">`;
+            if (t.muc_luong) {
+              html += `<span class="td-badge luong">
+                                    <i class="fa fa-money"></i> ${t.muc_luong}
+                                 </span>`;
+            }
+            if (t.dia_diem) {
+              html += `<span class="td-badge diadiem">
+                                    <i class="fa fa-map-marker"></i> ${t.dia_diem}
+                                 </span>`;
+            }
+            if (t.so_luong) {
+              html += `<span class="td-badge soluong">
+                                    <i class="fa fa-users"></i> ${t.so_luong} người
+                                 </span>`;
+            }
+            if (hanNop) {
+              html += `<span class="${badgeClass}">${badgeText}</span>`;
+            }
+            html += `</div>`;
+
+            // Mô tả ngắn
+            if (t.mo_ta) {
+              html += `<div class="td-section">
+                                    <div class="td-section-title">
+                                        <i class="fa fa-file-text-o"></i> Mô tả công việc
+                                    </div>
+                                    <div class="td-section-content">${t.mo_ta}</div>
+                                 </div>`;
+            }
+
+            // Nút xem chi tiết
+            html += `<a class="td-btn-chitiet" href="chitiet_tuyendung.html?id=${t.id}">
+                                Xem chi tiết & Ứng tuyển
+                                <i class="fa fa-arrow-right"></i>
+                             </a>`;
+
+            html += `</div>`;
+          });
+
+          container.innerHTML = html;
+        } catch (e) {
+          container.innerHTML = `
+                    <div class="td-empty">
+                        <i class="fa fa-exclamation-triangle"
+                           style="font-size:32px; color:#e74c3c; display:block; margin-bottom:10px;"></i>
+                        Không thể tải tin tuyển dụng. Vui lòng thử lại sau.
+                    </div>`;
+          console.error("Lỗi:", e);
+        }
+      }
+    </script>
+  </body>
+</html>
